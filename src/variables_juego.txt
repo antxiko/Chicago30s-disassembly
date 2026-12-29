@@ -1,0 +1,82 @@
+a364 las vidas
+a365 si ha acabado la calle
+a366 que calle ha acabado
+a367 si esta al principio de la calle
+a368 el disparo que suena
+a369 donde esta cada pieza
+a3d1 donde esta cada pieza corrida
+a439 la pila, guardada
+a43b que calle es
+a43c las columnas que quedan
+a43d la columna en que pinta
+a43e una cuenta de paso
+a440 otra cuenta de paso
+a442 donde va la copia
+a444 donde va la copia siguiente
+a446 lo que le queda a la demostracion
+a448 hacia donde corre el decorado
+a449 los puntos que lleva corridos la casilla
+a44a que copia corrida toca
+a44c por donde va el mapa
+a44e la casilla del mapa que toca
+a450 el mando
+a451 los dibujos andando a la derecha
+a45b los dibujos andando a la izquierda
+a465 los dibujos del enemigo a la derecha
+a46f los dibujos del enemigo a la izquierda
+a479 por donde va la animacion a la derecha
+a47b por donde va la animacion a la izquierda
+a47d si se juega con palanca
+a47e lo que falta para el coche de los gansteres
+a47f el aguante del coche de los gansteres
+a480 si va en su coche
+a481 lo que le queda al coche
+a483 si ya hay una bomba suya
+a484 que figura pinta
+a485 si la figura va corrida un punto
+a486 cuantos enemigos caben
+a487 cuantos andan por la acera
+a488 lo que falta para probar a sacar otro
+a489 si hay una bala reservada
+a48a la espera entre sus disparos
+a48b si es la demostracion
+a48c la cuenta de los letreros
+a48d la cuenta de deshacer la escena
+a516 la ficha del protagonista
+a517 su columna
+a51d si esta en el aire
+a533 si esta en el muro
+a534 la ficha del primer enemigo
+a552 la ficha de la mitad de atras del coche
+a5f9 las fichas de las balas, menos trece
+a606 sus cuatro balas
+a62d las cuatro balas de ellos, menos trece
+a63a las cuatro balas de ellos
+a66e la butaca vacia del primero
+a68e el primer espectador
+a6ae la butaca vacia del segundo
+a6ce el segundo espectador
+a6ee la butaca vacia del tercero
+a70e el tercer espectador
+a72e la butaca vacia del cuarto
+a74e el cuarto espectador
+a76e las letras
+bb80 la tabla de figuras
+9b2f la instruccion que quita la vida
+80fa un byte del programa, que siempre vale 0xCD
+0038 el salto de la interrupcion
+0039 a donde salta la interrupcion
+3a00 la copia de la pantalla, en la RAM
+3e0b el sitio del letrero, en la copia
+ada4 que voz es
+ada5 el tempo
+ada6 la copia de los registros del PSG
+adac el periodo del ruido
+adad la mezcla de los canales
+adae la copia de los volumenes
+adb1 las fichas de las voces
+ae3b las cuentas del ruido
+ae45 que envolventes se repiten
+ae46 el ruido de base
+ae47 lo que suma su envolvente
+ae48 que voz lleva el ruido

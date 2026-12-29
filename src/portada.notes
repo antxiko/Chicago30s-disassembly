@@ -1,0 +1,78 @@
+# Generado por tools/anota.py a partir de src/portada.mano. No se edita.
+L 0x87F0 pinta_la_pantalla_de_carga Puntos y colores, a la VRAM
+L 0x8800 una_casilla_de_puntos Ocho lineas, cada una 256 bytes mas alla: el orden del Spectrum
+L 0x8826 un_color De un byte del Spectrum a ocho de la VRAM
+L 0x883C color_del_spectrum_a_msx Tinta y papel, con la tabla
+L 0x886A escribe_en_la_vram La direccion de DE
+D 0x8877 0x8887 colores_del_spectrum_en_msx Dieciseis, sin brillo y con el
+D 0x8887 0xA087 puntos_de_la_pantalla_de_carga 6144, en el orden de la pantalla del Spectrum
+D 0xA087 0xA387 colores_de_la_pantalla_de_carga 768, al estilo del Spectrum
+D 0xA387 0xA388 suelto_A387 Un byte de mas
+C 0x87f0 sin interrupciones mientras: 6144, en el orden de la pantalla del Spectrum
+C 0x87f1 6144, en el orden de la pantalla del Spectrum
+C 0x87f7 la direccion de DE
+C 0x87fa 3 vueltas
+C 0x87fc guarda BC: el bucle lo gasta
+C 0x87fd guarda HL: el bucle lo gasta
+C 0x8800 8 vueltas
+C 0x8802 lee el byte que toca: a la VRAM
+C 0x8803 a la VRAM
+C 0x8805 tiempo muerto: el VDP no va mas deprisa
+C 0x8806 tiempo muerto: el VDP no va mas deprisa
+C 0x8808 repite desde 0x8802, 8 vueltas: a la VRAM
+C 0x880b vuelve arriba
+C 0x880e HL al byte siguiente, para la proxima
+C 0x8810 no: ocho lineas, cada una 256 bytes mas alla
+C 0x8812 HL otra vez: el tercio siguiente
+C 0x8813 el tercio siguiente
+C 0x8817 BC otra vez: 768, al estilo del Spectrum
+C 0x8818 repite desde 0x87FC, 3 vueltas: 8 vueltas
+C 0x881a 768, al estilo del Spectrum
+C 0x8820 la direccion de DE
+C 0x8826 guarda BC mientras llama a color_del_spectrum_a_msx
+C 0x8827 lee el byte que toca: tinta y papel, con la tabla
+C 0x8828 tinta y papel, con la tabla
+C 0x882b 8 vueltas
+C 0x882d a la VRAM
+C 0x882f tiempo muerto: el VDP no va mas deprisa
+C 0x8830 tiempo muerto: el VDP no va mas deprisa
+C 0x8831 repite desde 0x882D, 8 vueltas: a la VRAM
+C 0x8833 HL al byte siguiente, para la proxima
+C 0x8834 BC otra vez, como en 0x8826
+C 0x8835 BC, una vuelta menos
+C 0x8836 queda algo en BC?
+C 0x8837 cero si los dos bytes de BC lo son
+C 0x8838 no: de un byte del Spectrum a ocho de la VRAM
+C 0x883b fin de un_color
+C 0x883c cambia al otro juego de registros: la tinta
+C 0x883e la tinta
+C 0x8840 el bit del brillo
+C 0x8842 si: adelante, a 0x8846: dieciseis, sin brillo
+C 0x8844 los ocho colores con brillo
+C 0x8849 dieciseis, sin brillo y con el
+C 0x884d lee el byte que toca: la tinta sube a la mitad alta
+C 0x884e la tinta sube a la mitad alta
+C 0x884f la tinta sube a la mitad alta
+C 0x8850 la tinta sube a la mitad alta
+C 0x8851 la tinta sube a la mitad alta
+C 0x8854 el papel esta en los bits 3, 4 y 5
+C 0x8855 el papel esta en los bits 3, 4 y 5
+C 0x8856 el papel esta en los bits 3, 4 y 5
+C 0x8857 el papel
+C 0x885b si: adelante, a 0x885F: dieciseis, sin brillo
+C 0x885d los ocho colores con brillo
+C 0x8862 dieciseis, sin brillo y con el
+C 0x8866 lee el byte que toca: la tinta arriba y el papel abajo
+C 0x8867 la tinta arriba y el papel abajo, como quiere el VDP
+C 0x8868 vuelve a los de antes
+C 0x8869 fin de color_del_spectrum_a_msx
+C 0x886a al leerlo, el VDP espera el primer byte de la direccion
+C 0x886d al VDP
+C 0x8872 el bit que dice que se va a escribir
+C 0x8874 al VDP
+C 0x8876 fin de escribe_en_la_vram
+L 0x87fc pinta_la_pantalla_de_carga_1
+L 0x8802 una_casilla_de_puntos_1
+L 0x882d un_color_1
+L 0x8846 color_del_spectrum_a_msx_1
+L 0x885f color_del_spectrum_a_msx_2

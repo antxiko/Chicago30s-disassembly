@@ -1,0 +1,125 @@
+# Generado por tools/anota.py a partir de src/lectura.mano. No se edita.
+L 0x2710 lee_los_cinco_bloques La pantalla, la ensenia, los graficos y el programa
+L 0x275A lee_un_bloque La LD-BYTES del Spectrum, con los puertos del MSX: IX donde y DE cuantos
+L 0x2770 busca_el_tono Espera un cambio en la senial
+L 0x2784 cuenta_el_tono 256 cambios seguidos
+L 0x2793 espera_la_sincronia El pulso corto que acaba el tono
+L 0x27A9 un_byte_leido El primero es la marca y los demas van a la memoria
+L 0x27BD cuenta_un_byte Uno menos por leer
+L 0x27C3 un_bit Dos pulsos largos son un 1 y dos cortos un 0
+L 0x27DC mide_dos_cambios Para un bit entero
+L 0x27E0 mide_un_cambio Cuenta hasta que cambia la senial y mueve el color del borde
+L 0x2803 fin_de_lectura Para el motor y pone el borde negro
+C 0x2710 la pila, en RAM que nadie va a pisar
+C 0x2713 la pantalla de carga y la rutina que la pinta
+C 0x2717 7064 bytes
+C 0x271c con acarreo: cargar, y no comprobar
+C 0x271d la LD-BYTES del Spectrum, con los puertos del MSX
+C 0x2720 se ensenia mientras se lee lo demas
+C 0x2723 el teatro y el mapa
+C 0x2727 9121 bytes
+C 0x272c con acarreo: cargar
+C 0x272d la LD-BYTES del Spectrum, con los puertos del MSX
+C 0x2730 la primera parte del programa
+C 0x2734 10336 bytes
+C 0x2739 con acarreo: cargar
+C 0x273a la LD-BYTES del Spectrum, con los puertos del MSX
+C 0x273d la segunda, justo detras
+C 0x2741 10304 bytes
+C 0x2746 con acarreo: cargar
+C 0x2747 la LD-BYTES del Spectrum, con los puertos del MSX
+C 0x274a la tercera, hasta 0xF900
+C 0x274e 10336 bytes
+C 0x2753 con acarreo: cargar
+C 0x2754 la LD-BYTES del Spectrum, con los puertos del MSX
+C 0x2757 nadie ha mirado si las cinco lecturas han ido bien
+C 0x275a la rutina: para el motor y pone el borde negro
+C 0x275d guarda HL: se saca mas adelante, en otra parte
+C 0x275e guarda A y banderas: hace falta para otra cosa (el bit 4, a cero: en marcha el motor)
+C 0x275f el bit 4, a cero: en marcha el motor
+C 0x2761 el motor de la cinta y la tecla de mayusculas
+C 0x2763 por ese registro llega la senial de la cinta
+C 0x2765 elige el registro del PSG
+C 0x2767 A y banderas otra vez: asi queda sin Z
+C 0x2768 asi queda sin Z, que quiere decir "falta la marca"
+C 0x2769 guarda A en el otro juego: el color y el bit que se espera
+C 0x276b sin interrupciones mientras: el color y el bit que se espera
+C 0x276c el color y el bit que se espera
+C 0x276f con Z y sin acarreo
+C 0x2770 cuenta hasta que cambia la senial y mueve el color del borde
+C 0x2773 no: espera un cambio en la senial
+C 0x2775 un segundo largo de espera, por si es ruido
+C 0x2778 repite desde 0x2778, B vueltas
+C 0x277b queda algo en HL?
+C 0x277c cero si los dos bytes de HL lo son
+C 0x277d no: atras, a 0x2778
+C 0x277f para un bit entero
+C 0x2782 no: espera un cambio en la senial
+C 0x2784 lo que tarda el tono
+C 0x2786 para un bit entero
+C 0x2789 no: espera un cambio en la senial
+C 0x278b si los cambios van muy seguidos, no es el tono
+C 0x278e no: espera un cambio en la senial
+C 0x2791 no: 256 cambios seguidos
+C 0x2793 el pulso corto es mucho mas breve
+C 0x2795 cuenta hasta que cambia la senial y mueve el color del borde
+C 0x2798 no: espera un cambio en la senial
+C 0x279b todavia es el tono
+C 0x279d no: el pulso corto que acaba el tono
+C 0x279f cuenta hasta que cambia la senial y mueve el color del borde
+C 0x27a2 sale de espera_la_sincronia si mide_un_cambio vuelve con NC
+C 0x27a3 la suma de comprobacion empieza en cero
+C 0x27a7 adelante, a 0x27C1: un uno que saldra por arriba al octavo bit
+C 0x27a9 guarda A en el otro juego: el byte leido, a la memoria
+C 0x27aa no: adelante, a 0x27B1: la marca tiene que ser 255
+C 0x27ac el byte leido, a la memoria
+C 0x27af adelante, a 0x27BB: un uno que saldra por arriba al octavo bit
+C 0x27b3 la marca tiene que ser 255
+C 0x27b4 sale de un_byte_leido si no es cero: la marca tiene que ser 255
+C 0x27b8 DE al byte siguiente, para la proxima
+C 0x27b9 uno menos por leer
+C 0x27bb IX al byte siguiente
+C 0x27be guarda A en el otro juego: un uno que saldra por arriba al octavo bit
+C 0x27c1 un uno que saldra por arriba al octavo bit
+C 0x27c3 para un bit entero
+C 0x27c6 sale de un_bit si mide_dos_cambios vuelve con NC
+C 0x27c7 mas largo que esto es un uno
+C 0x27ca el bit entra por abajo
+C 0x27ce no: dos pulsos largos son un 1 y dos cortos un 0
+C 0x27d2 se suma a la comprobacion
+C 0x27d4 DE es cero? (se suma a la comprobacion)
+C 0x27d5 cero si los dos bytes de DE lo son
+C 0x27d6 no: el primero es la marca y los demas van a la memoria
+C 0x27d9 bien leido, si la suma da cero
+C 0x27db sale con las banderas de esa comparacion de un_bit
+C 0x27dc cuenta hasta que cambia la senial y mueve el color del borde
+C 0x27df sale de mide_dos_cambios si mide_un_cambio vuelve con NC
+C 0x27e0 una espera fija antes de empezar a contar
+C 0x27e3 no: atras, a 0x27E2: cuenta una vuelta
+C 0x27e5 mira si A es cero
+C 0x27e6 cuenta una vuelta
+C 0x27e8 sale de mide_un_cambio si es cero: cuenta una vuelta
+C 0x27e9 donde el Spectrum lee la fila de la tecla de parar
+C 0x27eb lo que lee el PSG
+C 0x27f1 no ha cambiado: otra vuelta
+C 0x27f5 el bit que se espera ahora es el contrario
+C 0x27f7 el borde, de un color cualquiera: el registro R
+C 0x27fb al VDP
+C 0x27fd registro 7, el color del borde
+C 0x27ff al VDP
+C 0x2801 acarreo: mide_un_cambio dice que no
+C 0x2802 sale con acarreo de mide_un_cambio
+C 0x2803 un resto: E no se usa
+C 0x2805 para el motor
+C 0x2807 el motor de la cinta y la tecla de mayusculas
+C 0x2809 borde negro
+C 0x280b al VDP
+C 0x280d registro 7
+C 0x280f al VDP
+C 0x2811 fin de fin_de_lectura
+L 0x2778 busca_el_tono_1
+L 0x27b1 un_byte_leido_1
+L 0x27bb un_byte_leido_2
+L 0x27c1 cuenta_un_byte_1
+L 0x27e2 mide_un_cambio_1
+L 0x27e6 mide_un_cambio_2

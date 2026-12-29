@@ -1,0 +1,11 @@
+# Generado por tools/anota.py a partir de src/cargador.mano. No se edita.
+L 0xC738 carga_y_ejecuta RAM en las cuatro paginas, y a la lectura
+C 0xc738 apunta como estan las ranuras y deja RAM en las tres primeras paginas
+C 0xc73b RAM donde estaba la BIOS
+C 0xc73e RAM donde estaba el BASIC
+C 0xc741 RAM en 0x8000
+C 0xc744 lo que viene detras de este programa
+C 0xc747 a la pagina 0, donde estorba menos
+C 0xc74a 258 bytes
+C 0xc74d la lectura, a su sitio
+C 0xc74f y sigue alli

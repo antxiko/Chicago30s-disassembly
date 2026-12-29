@@ -1,0 +1,10 @@
+# Chicago 30's, graficos: lo escrito a mano (work/notas.txt, work/motor.txt y work/zonas.txt)
+D 0x5C5F 0x745F puntos_del_teatro El telon, el escenario y las butacas: tres tercios, por lineas
+D 0x745F 0x775F colores_del_teatro 768, al estilo del Spectrum
+D 0x775F 0x7A18 relleno_775F Restos de la memoria al grabar la cinta
+D 0x7A18 0x7A20 columnas_antes_de_la_primera Dos
+D 0x7A20 0x7B20 mapa_de_la_primera_calle Columnas de cuatro piezas de arriba abajo; acaba en 0x7B10 y detras asoma algo mas
+D 0x7B20 0x7C88 mapa_de_la_segunda_calle Acaba en 0x7C7C
+D 0x7C88 0x7E28 mapa_de_la_tercera_calle Acaba en 0x7E14
+D 0x7E28 0x7F4C mapa_de_la_cuarta_calle Acaba en 0x7F44
+D 0x7F4C 0x8000 relleno_7F4C Restos de la memoria; en la partida, la pila

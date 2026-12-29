@@ -1,0 +1,26 @@
+0x8000  # jp 0x8000 al acabar la carga
+0x8164  # nadie salta aqui: empezar por la primera calle, como 0x8199 y las otras dos
+0x81F5  # nadie la llama: sigue hasta 0x8205; mira la 0x5800, los colores de la pantalla del Spectrum
+0x8312  # un ret suelto, detras del de 0x82F2
+0x8CA4  # nadie salta aqui: un jp a la vuelta de los enemigos
+0x8F90  # el salto de 0x8F79 pasa por encima
+0x8FCC  # el salto de 0x8F7D pasa por encima
+0x95C2  # un ret suelto, detras del salto
+0x9FBF  # un ret suelto
+0xA2AA  # la llama 0xA2D9
+0xA872  # interrupcion: 0xA846 llena la tabla
+0xAAB3  # orden 0x80 de la musica (volumen), en la tabla 0xAD86
+0xAABC  # orden 0x83 de la musica (duracion), en la tabla 0xAD86
+0xAAD1  # orden 0x81 de la musica (mezcla), en la tabla 0xAD86
+0xAADC  # orden 0x8B de la musica (fin), en la tabla 0xAD86
+0xAB01  # orden 0x85 de la musica (tempo), en la tabla 0xAD86
+0xAB1B  # orden 0x88 de la musica (ruido), en la tabla 0xAD86
+0xAB2F  # orden 0x84 de la musica (silencio), en la tabla 0xAD86
+0xAB33  # orden 0x82 de la musica (desde el principio), en la tabla 0xAD86
+0xAB42  # orden 0x86 de la musica (ligadura), en la tabla 0xAD86
+0xAB65  # orden 0x8A de la musica (dan vueltas), en la tabla 0xAD86
+0xAB79  # orden 0x87 de la musica (instrumento), en la tabla 0xAD86
+0xABC2  # orden 0x89 de la musica (instrumento de ruido), en la tabla 0xAD86
+0xAC19  # orden 0x8C de la musica (frase), en la tabla 0xAD86
+0xAC35  # orden 0x8D de la musica (fin de frase), en la tabla 0xAD86
+0xAC46  # orden 0x8E de la musica (transporte), en la tabla 0xAD86

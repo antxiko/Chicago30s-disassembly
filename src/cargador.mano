@@ -1,0 +1,11 @@
+# Chicago 30's, cargador: lo escrito a mano (work/notas.txt, work/motor.txt y work/zonas.txt)
+L 0xC738 carga_y_ejecuta RAM en las cuatro paginas, y a la lectura
+C 0xC738 apunta como estan las ranuras y deja RAM en las tres primeras paginas
+C 0xC73B RAM donde estaba la BIOS
+C 0xC73E RAM donde estaba el BASIC
+C 0xC741 RAM en 0x8000
+C 0xC744 lo que viene detras de este programa
+C 0xC747 a la pagina 0, donde estorba menos
+C 0xC74A 258 bytes
+C 0xC74D la lectura, a su sitio
+C 0xC74F y sigue alli

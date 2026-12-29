@@ -1,0 +1,40 @@
+# Generado por tools/anota.py a partir de src/cargador2.mano. No se edita.
+L 0xC854 ranura_de_antes_en_la_0 Como 0xC863, con lo que habia al empezar; nadie la llama
+L 0xC859 ranura_de_antes_en_la_1 Lo mismo para la pagina 1; nadie la llama
+L 0xC85E ranura_de_antes_en_la_2 Lo mismo para la pagina 2; nadie la llama
+L 0xC863 ram_en_la_0 La RAM que ha encontrado la prueba, en 0x0000
+L 0xC868 ram_en_la_1 En 0x4000
+L 0xC86D ram_en_la_2 En 0x8000
+L 0xC872 mascaras_de_la_0 Los dos bits de la pagina 0
+L 0xC878 mascaras_de_la_1 Los dos bits de la pagina 1
+L 0xC87E mascaras_de_la_2 Los dos bits de la pagina 2
+L 0xC882 cambia_la_ranura Primero la secundaria y luego la primaria
+C 0xc854 las que habia al empezar
+C 0xc857 los dos bits de la pagina 0
+C 0xc859 las que habia al empezar
+C 0xc85c los dos bits de la pagina 1
+C 0xc85e las que habia al empezar
+C 0xc861 los dos bits de la pagina 2
+C 0xc863 las que ha dejado la prueba
+C 0xc866 los dos bits de la pagina 0
+C 0xc868 las que ha dejado la prueba
+C 0xc86b los dos bits de la pagina 1
+C 0xc86d las que ha dejado la prueba
+C 0xc870 los dos bits de la pagina 2
+C 0xc872 los dos bits de esa pagina
+C 0xc874 y los otros seis
+C 0xc876 primero la secundaria y luego la primaria
+C 0xc878 los dos bits de esa pagina
+C 0xc87a y los otros seis
+C 0xc87c primero la secundaria y luego la primaria
+C 0xc87e los dos bits de esa pagina
+C 0xc880 y los otros seis
+C 0xc882 sin interrupciones mientras: la secundaria se lee del reves
+C 0xc883 lee las que ha dejado la prueba
+C 0xc886 la secundaria se lee del reves
+C 0xc88b lo de las otras paginas no se toca
+C 0xc88f delante esta la primaria
+C 0xc890 lee las que ha dejado la prueba
+C 0xc893 las ranuras de las cuatro paginas
+C 0xc897 las ranuras de las cuatro paginas
+C 0xc899 fin de cambia_la_ranura

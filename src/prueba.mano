@@ -1,0 +1,29 @@
+# Chicago 30's, prueba: lo escrito a mano (work/notas.txt, work/motor.txt y work/zonas.txt)
+L 0xC350 busca_la_ram En las paginas 1, 2 y 0, y apunta las ranuras
+L 0xC395 apunta_las_de_antes Como estaban las ranuras al empezar
+L 0xC39A apunta_las_de_la_ram Como quedan
+L 0xC39D apunta_las_ranuras Primarias y secundarias
+L 0xC3A7 prueba_una_pagina Las dieciseis ranuras, hasta que lo escrito se lee
+L 0xC3AB prueba_una_ranura Las cuatro de dentro
+L 0xC3AF prueba_una_de_dentro Escribe 0x20 y 0xFA, y mira si se quedan
+L 0xC3C4 no_es_ram A la siguiente
+L 0xC3CF es_ram La deja puesta
+C 0xC351 el byte que la prueba va a estropear
+C 0xC358 ENASLT, en la BIOS
+C 0xC35E la pagina 1: el BASIC
+C 0xC364 la pagina 2
+C 0xC36A la copia de esa misma rutina
+C 0xC36D en RAM alta, para cuando no haya BIOS
+C 0xC370 122 bytes
+C 0xC375 desde aqui se llama a la copia
+C 0xC37B la pagina 0: la BIOS
+C 0xC384 deja las ranuras como estaban
+C 0xC390 y el byte, en su sitio
+C 0xC3A4 se lee del reves
+C 0xC3A7 ranura con expansor
+C 0xC3AB ranura 0 de dentro
+C 0xC3B2 pone esa ranura; la direccion cambia de la BIOS a la copia
+C 0xC3B6 si es ROM, no se queda
+C 0xC3BD y otro valor, por si acaso
+C 0xC3C6 la ranura de dentro siguiente
+C 0xC3CA la ranura primaria siguiente

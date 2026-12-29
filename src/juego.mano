@@ -1,0 +1,1427 @@
+# Chicago 30's, juego: lo escrito a mano (work/notas.txt, work/motor.txt y work/zonas.txt)
+L 0x8000 arranque La musica con la pantalla de carga, el modo de video, el teatro y a la demostracion
+L 0x8015 demostracion Una calle al azar que anda sola, con los letreros encima
+L 0x8040 demuestra_desde_un_sitio_al_azar Entre 1 y 32 columnas mas alla del principio de la calle
+L 0x8055 demuestra_la_segunda Prepara la segunda calle
+L 0x805A demuestra_la_tercera Prepara la tercera calle
+L 0x805F demuestra_la_cuarta Prepara la cuarta calle
+L 0x8064 partida_nueva Quita la demostracion y empieza en la primera calle
+L 0x8079 empieza_la_calle Corre las piezas, vacia las fichas y repone las ventanas
+L 0x809C ventanas_al_azar Cada ventana del mapa sale cerrada, a medio abrir o abierta
+L 0x80C2 pon_al_protagonista Cuatro vidas, de pie y mirando a la derecha
+L 0x80FA una_vuelta La vuelta entera: mando, decorado, enemigos, dibujar y a la pantalla
+L 0x813F mira_si_acaba_la_calle Compara la posicion con la salida de cada calle
+L 0x8174 mira_la_salida_de_la_primera El borde derecho en 0x7B10
+L 0x817E calle_acabada Suena, una vida mas si no hay cuatro, y a cerrar la escena
+L 0x8164 calle_primera La misma preparacion para la primera; nadie salta aqui
+L 0x8199 calle_segunda Prepara la segunda, con coche
+L 0x81A6 deja_puesta_la_calle Posicion, coche, colores y espectadores
+L 0x81C0 mira_la_salida_de_la_segunda El borde derecho en 0x7C7C
+L 0x81CC calle_tercera Prepara la tercera, con coche
+L 0x81DB mira_la_salida_de_la_tercera El borde derecho en 0x7E14
+L 0x81E7 calle_cuarta Prepara la cuarta, a pie
+L 0x81F5 resto_del_spectrum Lee los colores en 0x5800, donde los tiene el Spectrum; nadie lo llama y esta cortado
+L 0x8205 mira_si_es_el_principio Al principio de cada calle no se deja andar a la izquierda
+L 0x8220 es_el_principio Lo apunta
+L 0x8226 principio_de_la_tercera 0x7C88
+L 0x8230 principio_de_la_segunda 0x7B20
+L 0x823A principio_de_la_primera 0x7A20
+L 0x8244 corre_las_piezas De cada pieza de la calle hace tres copias corridas 2, 4 y 6 puntos
+L 0x8275 veintidos_piezas Las de la lista de la calle
+L 0x8284 una_pieza Apunta donde van a estar sus copias y la pone con un byte de mas a cada linea
+L 0x82E2 copia_la_pieza_corrida Otra copia detras, para correrla dos puntos mas
+L 0x82F2 corre_dos_puntos Dos veces
+L 0x82F5 corre_un_punto Las 32 lineas, de cinco bytes, a la izquierda del borde
+L 0x8312 suelto_8312 Un RET que nadie usa
+L 0x8313 pieza_en_su_sitio 32 lineas de cuatro bytes, sin bucle: con los LDI seguidos
+L 0x847F pieza_corrida 32 lineas de cinco bytes; el primero se junta con lo que haya
+L 0x868C mueve_el_suelo El adoquinado, que corre el doble que las casas, y lo llena
+L 0x86B8 suelo_a_la_derecha Al andar a la izquierda
+L 0x86D3 llena_el_suelo Repite el dibujo a lo ancho, con la pila
+L 0x8705 donde_se_pinta HL, en la copia de la pantalla, de la ficha de IX
+L 0x871A pinta_una_figura La figura (0xA484) con su mascara, y corrida un punto o no (0xA485)
+L 0x875B figura_de_32_a_la_derecha Cuatro bytes de ancho, un punto a la derecha
+L 0x8798 figura_de_32_a_la_izquierda Cuatro bytes, un punto a la izquierda
+L 0x87D3 figura_pintada Devuelve la pila
+L 0x87D8 figura_de_32 Cuatro bytes, en su sitio
+L 0x8805 figura_de_24 Tres bytes de ancho
+L 0x8812 figura_de_24_a_la_derecha Un punto a la derecha
+L 0x8842 figura_de_24_a_la_izquierda Un punto a la izquierda
+L 0x8873 figura_de_24_en_su_sitio Sin correr
+L 0x8897 figura_de_16 Dos bytes de ancho
+L 0x88A3 figura_de_16_a_la_derecha Un punto a la derecha
+L 0x88C6 figura_de_16_a_la_izquierda Un punto a la izquierda
+L 0x88EA figura_de_16_en_su_sitio Sin correr
+L 0x8906 figura_de_8 Un byte de ancho
+L 0x8919 mueve_a_los_enemigos Las seis fichas; al acabar, las balas
+L 0x8926 el_enemigo_siguiente La ficha de detras
+L 0x8956 el_coche_ha_muerto Si ya no le queda aguante
+L 0x8963 libera_la_ficha La llena de ceros
+L 0x8972 que_enemigo_es Segun la clase
+L 0x8996 el_que_anda A pie por la acera o por el muro
+L 0x89A2 anda_y_apunta La espera del disparo y, si esta a la derecha, agacharse
+L 0x89E0 un_paso_del_enemigo Hacia la izquierda; con el bit 4, hacia la derecha
+L 0x8A06 paso_a_la_izquierda El dibujo siguiente de la lista
+L 0x8A15 medio_paso_a_la_izquierda Dos dibujos por columna: uno en su sitio y otro corrido
+L 0x8A3A se_vuelve_a_la_izquierda Empieza la lista de dibujos
+L 0x8A4F primer_paso_a_la_izquierda El primero tras volverse
+L 0x8A55 a_la_izquierda_con_el_decorado El protagonista corre hacia el: anda el doble
+L 0x8A81 se_vuelve_a_la_izquierda_corriendo Lo mismo, con el decorado en marcha
+L 0x8A96 anda_a_la_derecha Lo mismo hacia el otro lado
+L 0x8AE4 se_vuelve_a_la_derecha Empieza la lista de dibujos
+L 0x8AF9 a_la_derecha_con_el_decorado Lo mismo hacia el otro lado: anda el doble
+L 0x8B25 se_vuelve_a_la_derecha_corriendo Empieza la lista de dibujos
+L 0x8B3A apunta_al_protagonista Dispara si lo tiene delante y a su altura
+L 0x8B49 no_dispara Vuelve a esperar 40 vueltas
+L 0x8B51 lo_tiene_a_la_izquierda Tiene que estar mirando para alla
+L 0x8B59 a_su_altura El muro o la acera, los dos en el mismo sitio
+L 0x8B68 levanta_el_arma Reserva la bala; saldra dentro de diez vueltas
+L 0x8B7D cuenta_para_disparar Al llegar a cero, sale la bala reservada
+L 0x8BA5 el_de_la_ventana Asomado a una ventana, una caja o una alcantarilla
+L 0x8BB0 abre_la_ventana Una pieza por vez: cerrada, a medias y abierta
+L 0x8BC8 ventana_un_poco_mas En vueltas alternas
+L 0x8BE3 asomado Siempre salta a lo que sigue
+L 0x8BE7 hacia_donde_apunta Elige postura y direccion segun donde este el protagonista
+L 0x8C10 apunta_abajo_a_la_derecha En diagonal
+L 0x8C1A apunta_hacia_abajo Lo tiene debajo
+L 0x8C24 apunta_de_lado El protagonista esta a su altura
+L 0x8C33 apunta_a_la_derecha A su altura
+L 0x8C3D sigue_al_decorado El asomado se mueve con la casa: cuenta de cero a tres
+L 0x8C62 dispara_el_asomado Bala, o bomba si la ventana es alta
+L 0x8C7C lanza_o_dispara Desde arriba, la mitad de las veces suelta una bomba
+L 0x8CA7 dispara_ya La bala sale en la misma vuelta
+L 0x8CAB otra_espera_del_asomado 40 vueltas hasta el siguiente
+L 0x8CA4 salto_perdido Nadie llega aqui
+L 0x8CB6 pon_la_postura El dibujo y si va corrido, segun lo que lleve el decorado
+L 0x8D07 sigue_al_decorado_en_el_suelo La tapa de la alcantarilla y el agachado, tambien
+L 0x8D88 la_tapa_de_la_alcantarilla Se queda quieta, o salta y deja salir a uno
+L 0x8DA2 salta_la_tapa Seis puntos por vuelta hasta salir por arriba
+L 0x8DC3 el_agachado Dispara desde el suelo, siempre hacia la izquierda
+L 0x8DF1 sigue_agachado Dispara cuando le toca
+L 0x8E21 el_coche_de_los_gansteres Cruza la calle, se para, dispara y vuelve
+L 0x8E4C mitad_de_atras Su dibujo
+L 0x8E53 empuja_la_mitad_de_atras La otra ficha, a la vez
+L 0x8E5F se_para_a_la_derecha A disparar entre 60 y 156 vueltas
+L 0x8E7D el_coche_vuelve Marcha atras hasta el borde izquierdo
+L 0x8E91 se_para_a_la_izquierda A disparar otra vez
+L 0x8EAF el_coche_dispara Hacia la derecha desde el borde izquierdo
+L 0x8ED5 rafaga_del_coche Una bala por vuelta mientras haya sitio
+L 0x8F04 dispara_hacia_la_izquierda Desde el borde derecho
+L 0x8F2C cambia_la_rafaga Cuantas vueltas dura la siguiente: baja, alta o nada
+L 0x8F5D quita_los_que_se_van Enemigos y balas que han salido de la escena
+L 0x8F72 mira_los_bordes B fichas de DE bytes
+L 0x8F90 resto_8F90 La direccion en que miraban: el salto pasa por encima
+L 0x8F96 borra_la_ficha Y deja libre su ventana o su sitio en la cuenta
+L 0x8FCC resto_8FCC Lo mismo para el otro lado
+L 0x8FD4 choques Lo que toca al protagonista y lo que tocan sus balas
+L 0x903D al_reves_y_resta Para que la resta salga positiva
+L 0x9042 otro_enemigo Los siete
+L 0x9044 balas_de_ellos Las cuatro
+L 0x9063 otra_bala_de_ellos La siguiente
+L 0x9068 le_toca_el_fuego En su misma columna
+L 0x9085 le_toca_una_bala Desde el coche, solo si se asoma a disparar
+L 0x90BC bala_en_el_blanco En el coche, lo deja a punto de perderlo; a pie, muere
+L 0x90CA muere_de_un_tiro Lo marca y para los disparos
+L 0x90ED mis_balas Contra cada enemigo
+L 0x90F3 una_de_mis_balas Con las siete fichas
+L 0x9141 distancia_en_altura Menos de seis puntos
+L 0x9146 bala_acertada La bala se gasta; el fuego no
+L 0x915C enemigo_alcanzado Siete vueltas cayendo, y doce mas de coche
+L 0x91AC al_reves_y_resta_2 Lo mismo, con los otros registros
+L 0x91B1 enemigo_siguiente_de_la_bala La ficha de detras
+L 0x91B5 mi_bala_siguiente La de detras
+L 0x91BA le_da_al_coche Solo el fuego y las bombas; tres le bastan
+L 0x91D9 sin_coche_enemigo Y entre 100 y 195 vueltas hasta el siguiente
+L 0x91EB mueve_las_balas Las ocho; antes, deja sonar el disparo pendiente
+L 0x9204 una_bala Segun su clase
+L 0x921E bala_siguiente La de detras
+L 0x9221 el_fuego Arde y se corre con el decorado hasta que se apaga
+L 0x9244 sigue_el_fuego Una vuelta menos
+L 0x9287 fuego_quieto El decorado no anda
+L 0x92C1 la_bala_avanza Ocho puntos por vuelta
+L 0x92EF bala_a_la_izquierda Una columna menos
+L 0x92F4 bala_en_diagonal Tambien sube o baja
+L 0x9312 bala_hacia_abajo Ocho puntos
+L 0x9325 bala_hacia_arriba Ocho puntos
+L 0x932C cae_la_bomba Hasta el suelo, y ahi arde
+L 0x9359 mueve_al_protagonista Teclas, saltos, disparos y postura
+L 0x9376 lee_y_actua Con la espera del disparo al dia
+L 0x93B5 baja_un_poco B puntos
+L 0x93E8 sube_un_poco B puntos
+L 0x93F9 en_el_aire Dibujo del salto y disparo, o bomba con abajo y disparo
+L 0x9434 dispara_en_el_aire Si esta el boton
+L 0x9441 en_el_suelo Pone la altura de la acera o la del muro
+L 0x9460 mira_el_mando Con la casilla a medias
+L 0x949A quieto De pie o tumbado, con el decorado parado
+L 0x94BB para_el_decorado Nada que correr
+L 0x94C0 salta Hacia arriba
+L 0x94C3 empieza_el_salto Dieciseis vueltas
+L 0x94D3 salta_a_la_derecha Y el decorado sigue corriendo
+L 0x94DF salta_a_la_izquierda Lo mismo hacia el otro lado
+L 0x94EB en_el_coche_no_salta Quita el arriba del mando
+L 0x9508 anda_hacia_la_derecha El dibujo siguiente de su lista
+L 0x9530 anda_hacia_la_izquierda El dibujo siguiente de su lista
+L 0x9557 se_tumba Con el dibujo del lado al que mire
+L 0x9579 se_tumba_a_la_derecha Abajo y derecha
+L 0x9580 se_tumba_a_la_izquierda Abajo e izquierda
+L 0x958A baja_del_muro Solo donde hay escalones
+L 0x95B0 dispara Parado, y hacia donde diga el mando
+L 0x95C2 suelto_95C2 Un RET que nadie usa
+L 0x95DE dispara_a_la_derecha De pie
+L 0x95EA dispara_a_la_izquierda De pie
+L 0x95F3 dispara_hacia_arriba Recto
+L 0x9604 dispara_arriba_a_la_derecha En diagonal
+L 0x960D dispara_arriba_a_la_izquierda En diagonal
+L 0x9616 reserva_una_bala Para un enemigo; solo una pendiente a la vez
+L 0x962F sale_mi_bala Una cada dos vueltas
+L 0x963F busca_sitio_para_la_bala Cuatro huecos
+L 0x964F pon_la_bala Clase C, sitio y direccion, del que dispara
+L 0x96AA altura_de_la_bala_recta La del que dispara
+L 0x96B1 altura_de_la_bala_de_lado La de su arma
+L 0x96CF altura_del_tumbado Pegada al suelo
+L 0x96D6 bala_arriba Sale de la boca del arma
+L 0x96DF bala_abajo Sale de debajo del arma
+L 0x96FA saca_enemigos Cada cinco vueltas prueba a poner uno
+L 0x9709 hay_que_sacar_otro Cuenta los que hay
+L 0x9748 sale_el_coche Por la izquierda, con siete de aguante
+L 0x9762 cuenta_para_el_coche Una vuelta menos
+L 0x9766 busca_ficha_libre Si no hay ya bastantes
+L 0x977D ficha_libre A elegir que clase sale
+L 0x9780 elige_quien_sale A pie o por una ventana
+L 0x9799 busca_una_ventana En las tres columnas que entran
+L 0x97B2 mira_una_casilla Cajas, barandillas y ventanas valen
+L 0x97EB pon_uno_en_la_ventana La marca en el mapa para no poner dos
+L 0x9822 sitio_del_asomado Que altura le toca, y las columnas que lleva corridas el decorado
+L 0x983C ficha_del_asomado La acaba de llenar y baja segun la pieza
+L 0x987D baja_al_asomado A donde le toca segun la pieza
+L 0x98B5 columna_del_asomado Cuatro por cada columna del mapa
+L 0x98C0 asoma_ya Sin ventana que abrir
+L 0x98CB prueba_una_alcantarilla Donde haya acera o ladrillo y se este andando
+L 0x98E8 pon_la_tapa Al azar: la que salta o la que solo esta
+L 0x991A mira_si_cabe_la_alcantarilla Si no, vuelve por otro lado
+L 0x993E sale_uno_andando Por la derecha o por la izquierda
+L 0x9945 ficha_del_que_anda En la acera, o a veces por el muro
+L 0x999D por_la_derecha El mismo, cambiado de lado
+L 0x99A9 cuantos_a_la_vez Cuatro en la primera calle y cinco en las demas
+L 0x99B9 espera_al_azar 20 o 36 vueltas antes de apuntar
+L 0x99C4 al_azar Tres lecturas de R y un byte de la memoria
+L 0x99D1 pinta_a_todos Primero los asomados, luego los demas, el protagonista y las balas
+L 0x9A8D pinta_su_coche Dos mitades; con poco aguante, parpadea
+L 0x9ACA pinta_las_balas Las que ya han salido
+L 0x9AF9 cierra_la_escena Al morir o acabar: se va deshaciendo y luego se arregla todo
+L 0x9B2C una_vida_menos Aqui cambia una instruccion la combinacion H y V
+L 0x9B3C el_publico_se_agita Diez veces
+L 0x9B52 sigue_la_funcion Con los colores de la calle
+L 0x9B56 pinta_al_publico Cada vida es un espectador en su butaca
+L 0x9BB0 una_butaca Dos columnas de dieciseis lineas
+L 0x9BD6 deshace_la_escena Cada vuelta, menos puntos
+L 0x9C24 acaba_de_deshacer Y vacia enemigos y balas
+L 0x9C5F borra_en_trama D en las lineas pares y E en las impares, y todo en azul
+L 0x9C84 color_del_spectrum El color de A, traducido al MSX
+L 0x9CBB pinta_el_teatro Telon, escenario y butacas
+L 0x9CEF colorea_el_teatro Los 768 colores, cada uno a ocho lineas
+L 0x9D26 pinta_el_decorado Corre el mapa y elige las piezas en su sitio o corridas
+L 0x9D69 siete_columnas Las piezas en su sitio
+L 0x9D6E columna_en_su_sitio Cuatro piezas de arriba abajo
+L 0x9E1F pieza_negra 32 lineas a cero
+L 0x9E3A siete_columnas_corridas Las piezas de cinco bytes
+L 0x9E3F columna_corrida Cuatro piezas de arriba abajo
+L 0x9F08 pieza_negra_corrida Un byte mas alla
+L 0x9F0E columna_nueva El decorado entra justo en la casilla: seis columnas
+L 0x9F2F decorado_a_8 Las piezas en su sitio, ocho puntos a la izquierda
+L 0x9F38 decorado_de_2_a_6 Corridas
+L 0x9F49 decorado_a_16 En su sitio
+L 0x9F4E decorado_de_10_a_14 Corridas
+L 0x9F5B decorado_a_24 En su sitio
+L 0x9F60 decorado_de_18_a_22 Corridas
+L 0x9F6D decorado_de_26_a_30 Corridas
+L 0x9F79 que_copia_corrida La de 2, la de 4 o la de 6 puntos
+L 0x9F90 decorado_hacia_atras Al andar a la izquierda
+L 0x9FA5 columna_anterior Una columna del mapa menos
+L 0x9FBF suelto_9FBF Un RET que nadie usa
+L 0x9FC0 direcciones_de_las_piezas Las 52, de 128 en 128
+L 0x9FD6 colores_de_la_calle Tres franjas: la casa, lo de abajo y el suelo
+L 0x9FFC color_del_suelo Blanco sobre negro
+L 0xA002 franja_de_arriba El primer tercio de la pantalla
+L 0xA007 franja_de_en_medio El segundo tercio
+L 0xA011 pinta_la_franja 24 columnas de B casillas
+L 0xA068 suena_el_disparo Durante siete vueltas repite los mismos registros
+L 0xA0A2 espera Tantas esperas de 21 milesimas como diga A
+L 0xA0B1 letreros Solo en la demostracion: el menu y quien ha hecho el juego
+L 0xA106 mira_el_menu C empieza, J palanca y T teclado
+L 0xA134 creditos Los seis letreros
+L 0xA16D escribe_un_texto En la copia de la pantalla, hasta un 255
+L 0xA1AF pon_la_pantalla Registros, puntos y colores a cero, nombres, y la enciende
+L 0xA1BB registros_del_VDP Los ocho, apagada
+L 0xA1D6 borra_los_puntos 6144 ceros
+L 0xA1DE llena_la_VRAM DE bytes con el valor B
+L 0xA1EB nombres_por_columnas Asi ocho bytes seguidos bajan una casilla entera
+L 0xA204 enciende_la_pantalla Con interrupciones
+L 0xA20F escribe_en_la_VRAM La direccion de HL
+L 0xA21E lee_el_mando Teclado o palanca, lo que se haya elegido
+L 0xA22E lee_las_teclas B teclas de la tabla IX, un bit cada una en E
+L 0xA244 una_tecla Z, si esta pulsada
+L 0xA25D lee_la_palanca La del puerto 1, por el chip de sonido
+L 0xA28E abajo_y_disparo En el aire, las dos cosas juntas son la bomba
+L 0xA2AA espera_una_tecla Hasta que se pulse algo
+L 0xA2B0 espera_que_suelte Hasta que no haya nada pulsado
+L 0xA2B6 hay_alguna_tecla NZ si hay algo pulsado
+L 0xA2CC pausa La H para el juego hasta otra tecla
+L 0xA2E0 vidas_infinitas H y V a la vez cambian una instruccion de 0x9B2F
+L 0xA302 a_la_pantalla La copia, a la VRAM: 144 lineas de 24 columnas
+L 0xA31D un_tercio 64 lineas de 24 columnas
+L 0xA33B el_suelo_a_la_pantalla 16 lineas
+L 0xA846 musica_del_principio La toca hasta que se pulse una tecla
+L 0xA872 interrupcion Cincuenta veces por segundo; solo toca la musica
+L 0xACAC calla_la_musica Las tres voces a una partitura vacia
+L 0xA89A prepara_la_voz Borra la ficha de la voz A y le apunta la partitura DE
+L 0xA8B9 toca_la_musica Las tres voces, la envolvente del ruido y al PSG
+L 0xA8C7 una_voz Descuenta su nota y, si se acaba, lee la siguiente
+L 0xA8E6 lee_la_partitura Una nota, o una orden si el byte pasa de 0x7F
+L 0xA8F5 es_una_nota Saca su periodo de la tabla, con el transporte de la voz
+L 0xA908 empieza_la_nota Enciende el canal y arranca las envolventes
+L 0xA920 deja_la_partitura Guarda por donde va y pone la duracion
+L 0xA932 sigue_la_nota Un cuadro menos de esta nota
+L 0xA947 paso_de_volumen Una de las dos partes de la envolvente de volumen
+L 0xA988 paso_de_tono Una de las tres partes de la envolvente de tono
+L 0xA9EB saca_la_voz Volumen y periodo de esta voz, a la copia de los registros
+L 0xAA1D envolvente_del_ruido Mueve el periodo del ruido
+L 0xAA67 arranca_el_volumen Carga las dos partes de la envolvente de volumen
+L 0xAA7F arranca_el_tono Carga las tres partes de la envolvente de tono
+L 0xAA97 arranca_el_ruido Carga las dos partes de la envolvente del ruido
+L 0xAAB3 orden_volumen El byte que sigue es el volumen
+L 0xAABC orden_duracion El byte que sigue es la duracion, por el tempo
+L 0xAAD1 orden_mezcla Tono, ruido o los dos
+L 0xAADC orden_fin Calla la voz
+L 0xAB01 orden_tempo Saca el tempo de una division
+L 0xAB1B orden_ruido Fija el periodo del ruido
+L 0xAB2F orden_silencio Espera sin tocar
+L 0xAB33 orden_desde_el_principio Vuelve al comienzo de la partitura
+L 0xAB42 orden_ligadura Suma varias duraciones
+L 0xAB65 orden_dan_vueltas Marca que envolventes se repiten
+L 0xAB79 orden_instrumento Copia 15 bytes de la tabla de instrumentos
+L 0xABC2 orden_instrumento_de_ruido Copia 6 bytes de la tabla del ruido
+L 0xABFC mezcla_del_canal Pone los bits de esta voz en el registro 7
+L 0xAC19 orden_frase Salta a una frase y guarda por donde iba
+L 0xAC35 orden_fin_de_frase Vuelve a donde estaba
+L 0xAC46 orden_transporte Sube o baja las notas de esta voz
+L 0xAC50 transporte_de_la_voz HL, donde se guarda
+L 0xAC5B multiplica HL = A por DE
+L 0xAC70 divide BC entre DE
+L 0xAC8A elemento_de_la_tabla HL, la palabra A de la tabla HL
+L 0xAC97 manda_al_psg Los once primeros registros, de la copia al PSG
+C 0xA9A3 si el escalon es positivo, lo suma tal cual
+C 0xAC05 ya esta en el bit de esta voz
+C 0xAC0B el bit de tono y el de ruido van juntos, un canal mas alla
+C 0xAC68 el sumando, el doble para el bit siguiente
+C 0xAC8B dos bytes por elemento
+C 0x831A linea 1, byte 1
+C 0x831C linea 1, byte 2
+C 0x831E linea 1, byte 3
+C 0x8320 linea 1, byte 4
+C 0x8322 HL, en el destino
+C 0x8323 una linea mas abajo en la copia
+C 0x8324 HL, otra vez en la pieza
+C 0x8325 linea 2, byte 1
+C 0x8327 linea 2, byte 2
+C 0x8329 linea 2, byte 3
+C 0x832B linea 2, byte 4
+C 0x832D HL, en el destino
+C 0x832E una linea mas abajo en la copia
+C 0x832F HL, otra vez en la pieza
+C 0x8330 linea 3, byte 1
+C 0x8332 linea 3, byte 2
+C 0x8334 linea 3, byte 3
+C 0x8336 linea 3, byte 4
+C 0x8338 HL, en el destino
+C 0x8339 una linea mas abajo en la copia
+C 0x833A HL, otra vez en la pieza
+C 0x833B linea 4, byte 1
+C 0x833D linea 4, byte 2
+C 0x833F linea 4, byte 3
+C 0x8341 linea 4, byte 4
+C 0x8343 HL, en el destino
+C 0x8344 una linea mas abajo en la copia
+C 0x8345 HL, otra vez en la pieza
+C 0x8346 linea 5, byte 1
+C 0x8348 linea 5, byte 2
+C 0x834A linea 5, byte 3
+C 0x834C linea 5, byte 4
+C 0x834E HL, en el destino
+C 0x834F una linea mas abajo en la copia
+C 0x8350 HL, otra vez en la pieza
+C 0x8351 linea 6, byte 1
+C 0x8353 linea 6, byte 2
+C 0x8355 linea 6, byte 3
+C 0x8357 linea 6, byte 4
+C 0x8359 HL, en el destino
+C 0x835A una linea mas abajo en la copia
+C 0x835B HL, otra vez en la pieza
+C 0x835C linea 7, byte 1
+C 0x835E linea 7, byte 2
+C 0x8360 linea 7, byte 3
+C 0x8362 linea 7, byte 4
+C 0x8364 HL, en el destino
+C 0x8365 una linea mas abajo en la copia
+C 0x8366 HL, otra vez en la pieza
+C 0x8367 linea 8, byte 1
+C 0x8369 linea 8, byte 2
+C 0x836B linea 8, byte 3
+C 0x836D linea 8, byte 4
+C 0x836F HL, en el destino
+C 0x8370 una linea mas abajo en la copia
+C 0x8371 HL, otra vez en la pieza
+C 0x8372 linea 9, byte 1
+C 0x8374 linea 9, byte 2
+C 0x8376 linea 9, byte 3
+C 0x8378 linea 9, byte 4
+C 0x837A HL, en el destino
+C 0x837B una linea mas abajo en la copia
+C 0x837C HL, otra vez en la pieza
+C 0x837D linea 10, byte 1
+C 0x837F linea 10, byte 2
+C 0x8381 linea 10, byte 3
+C 0x8383 linea 10, byte 4
+C 0x8385 HL, en el destino
+C 0x8386 una linea mas abajo en la copia
+C 0x8387 HL, otra vez en la pieza
+C 0x8388 linea 11, byte 1
+C 0x838A linea 11, byte 2
+C 0x838C linea 11, byte 3
+C 0x838E linea 11, byte 4
+C 0x8390 HL, en el destino
+C 0x8391 una linea mas abajo en la copia
+C 0x8392 HL, otra vez en la pieza
+C 0x8393 linea 12, byte 1
+C 0x8395 linea 12, byte 2
+C 0x8397 linea 12, byte 3
+C 0x8399 linea 12, byte 4
+C 0x839B HL, en el destino
+C 0x839C una linea mas abajo en la copia
+C 0x839D HL, otra vez en la pieza
+C 0x839E linea 13, byte 1
+C 0x83A0 linea 13, byte 2
+C 0x83A2 linea 13, byte 3
+C 0x83A4 linea 13, byte 4
+C 0x83A6 HL, en el destino
+C 0x83A7 una linea mas abajo en la copia
+C 0x83A8 HL, otra vez en la pieza
+C 0x83A9 linea 14, byte 1
+C 0x83AB linea 14, byte 2
+C 0x83AD linea 14, byte 3
+C 0x83AF linea 14, byte 4
+C 0x83B1 HL, en el destino
+C 0x83B2 una linea mas abajo en la copia
+C 0x83B3 HL, otra vez en la pieza
+C 0x83B4 linea 15, byte 1
+C 0x83B6 linea 15, byte 2
+C 0x83B8 linea 15, byte 3
+C 0x83BA linea 15, byte 4
+C 0x83BC HL, en el destino
+C 0x83BD una linea mas abajo en la copia
+C 0x83BE HL, otra vez en la pieza
+C 0x83BF linea 16, byte 1
+C 0x83C1 linea 16, byte 2
+C 0x83C3 linea 16, byte 3
+C 0x83C5 linea 16, byte 4
+C 0x83C7 HL, en el destino
+C 0x83C8 una linea mas abajo en la copia
+C 0x83C9 HL, otra vez en la pieza
+C 0x83CA linea 17, byte 1
+C 0x83CC linea 17, byte 2
+C 0x83CE linea 17, byte 3
+C 0x83D0 linea 17, byte 4
+C 0x83D2 HL, en el destino
+C 0x83D3 una linea mas abajo en la copia
+C 0x83D4 HL, otra vez en la pieza
+C 0x83D5 linea 18, byte 1
+C 0x83D7 linea 18, byte 2
+C 0x83D9 linea 18, byte 3
+C 0x83DB linea 18, byte 4
+C 0x83DD HL, en el destino
+C 0x83DE una linea mas abajo en la copia
+C 0x83DF HL, otra vez en la pieza
+C 0x83E0 linea 19, byte 1
+C 0x83E2 linea 19, byte 2
+C 0x83E4 linea 19, byte 3
+C 0x83E6 linea 19, byte 4
+C 0x83E8 HL, en el destino
+C 0x83E9 una linea mas abajo en la copia
+C 0x83EA HL, otra vez en la pieza
+C 0x83EB linea 20, byte 1
+C 0x83ED linea 20, byte 2
+C 0x83EF linea 20, byte 3
+C 0x83F1 linea 20, byte 4
+C 0x83F3 HL, en el destino
+C 0x83F4 una linea mas abajo en la copia
+C 0x83F5 HL, otra vez en la pieza
+C 0x83F6 linea 21, byte 1
+C 0x83F8 linea 21, byte 2
+C 0x83FA linea 21, byte 3
+C 0x83FC linea 21, byte 4
+C 0x83FE HL, en el destino
+C 0x83FF una linea mas abajo en la copia
+C 0x8400 HL, otra vez en la pieza
+C 0x8401 linea 22, byte 1
+C 0x8403 linea 22, byte 2
+C 0x8405 linea 22, byte 3
+C 0x8407 linea 22, byte 4
+C 0x8409 HL, en el destino
+C 0x840A una linea mas abajo en la copia
+C 0x840B HL, otra vez en la pieza
+C 0x840C linea 23, byte 1
+C 0x840E linea 23, byte 2
+C 0x8410 linea 23, byte 3
+C 0x8412 linea 23, byte 4
+C 0x8414 HL, en el destino
+C 0x8415 una linea mas abajo en la copia
+C 0x8416 HL, otra vez en la pieza
+C 0x8417 linea 24, byte 1
+C 0x8419 linea 24, byte 2
+C 0x841B linea 24, byte 3
+C 0x841D linea 24, byte 4
+C 0x841F HL, en el destino
+C 0x8420 una linea mas abajo en la copia
+C 0x8421 HL, otra vez en la pieza
+C 0x8422 linea 25, byte 1
+C 0x8424 linea 25, byte 2
+C 0x8426 linea 25, byte 3
+C 0x8428 linea 25, byte 4
+C 0x842A HL, en el destino
+C 0x842B una linea mas abajo en la copia
+C 0x842C HL, otra vez en la pieza
+C 0x842D linea 26, byte 1
+C 0x842F linea 26, byte 2
+C 0x8431 linea 26, byte 3
+C 0x8433 linea 26, byte 4
+C 0x8435 HL, en el destino
+C 0x8436 una linea mas abajo en la copia
+C 0x8437 HL, otra vez en la pieza
+C 0x8438 linea 27, byte 1
+C 0x843A linea 27, byte 2
+C 0x843C linea 27, byte 3
+C 0x843E linea 27, byte 4
+C 0x8440 HL, en el destino
+C 0x8441 una linea mas abajo en la copia
+C 0x8442 HL, otra vez en la pieza
+C 0x8443 linea 28, byte 1
+C 0x8445 linea 28, byte 2
+C 0x8447 linea 28, byte 3
+C 0x8449 linea 28, byte 4
+C 0x844B HL, en el destino
+C 0x844C una linea mas abajo en la copia
+C 0x844D HL, otra vez en la pieza
+C 0x844E linea 29, byte 1
+C 0x8450 linea 29, byte 2
+C 0x8452 linea 29, byte 3
+C 0x8454 linea 29, byte 4
+C 0x8456 HL, en el destino
+C 0x8457 una linea mas abajo en la copia
+C 0x8458 HL, otra vez en la pieza
+C 0x8459 linea 30, byte 1
+C 0x845B linea 30, byte 2
+C 0x845D linea 30, byte 3
+C 0x845F linea 30, byte 4
+C 0x8461 HL, en el destino
+C 0x8462 una linea mas abajo en la copia
+C 0x8463 HL, otra vez en la pieza
+C 0x8464 linea 31, byte 1
+C 0x8466 linea 31, byte 2
+C 0x8468 linea 31, byte 3
+C 0x846A linea 31, byte 4
+C 0x846C HL, en el destino
+C 0x846D una linea mas abajo en la copia
+C 0x846E HL, otra vez en la pieza
+C 0x846F linea 32, byte 1
+C 0x8471 linea 32, byte 2
+C 0x8473 linea 32, byte 3
+C 0x8475 linea 32, byte 4
+C 0x8477 HL, en el destino
+C 0x8478 una linea mas abajo en la copia
+C 0x8479 HL, otra vez en la pieza
+C 0x8486 linea 1: el primer byte ya tiene algo
+C 0x8487 se junta con lo de la pieza de al lado
+C 0x8488 lo deja en la copia
+C 0x8489 el byte siguiente de la pieza
+C 0x848A el byte siguiente de la copia
+C 0x848C linea 1, byte 2
+C 0x848E linea 1, byte 3
+C 0x8490 linea 1, byte 4
+C 0x8492 linea 1, byte 5
+C 0x8494 HL, en el destino
+C 0x8495 una linea mas abajo en la copia
+C 0x8496 linea 2: el primer byte ya tiene algo
+C 0x8497 se junta con lo de la pieza de al lado
+C 0x8498 lo deja en la copia
+C 0x8499 el byte siguiente de la pieza
+C 0x849A el byte siguiente de la copia
+C 0x849B HL, otra vez en la pieza
+C 0x849C linea 2, byte 2
+C 0x849E linea 2, byte 3
+C 0x84A0 linea 2, byte 4
+C 0x84A2 linea 2, byte 5
+C 0x84A4 HL, en el destino
+C 0x84A5 una linea mas abajo en la copia
+C 0x84A6 linea 3: el primer byte ya tiene algo
+C 0x84A7 se junta con lo de la pieza de al lado
+C 0x84A8 lo deja en la copia
+C 0x84A9 el byte siguiente de la pieza
+C 0x84AA el byte siguiente de la copia
+C 0x84AB HL, otra vez en la pieza
+C 0x84AC linea 3, byte 2
+C 0x84AE linea 3, byte 3
+C 0x84B0 linea 3, byte 4
+C 0x84B2 linea 3, byte 5
+C 0x84B4 HL, en el destino
+C 0x84B5 una linea mas abajo en la copia
+C 0x84B6 linea 4: el primer byte ya tiene algo
+C 0x84B7 se junta con lo de la pieza de al lado
+C 0x84B8 lo deja en la copia
+C 0x84B9 el byte siguiente de la pieza
+C 0x84BA el byte siguiente de la copia
+C 0x84BB HL, otra vez en la pieza
+C 0x84BC linea 4, byte 2
+C 0x84BE linea 4, byte 3
+C 0x84C0 linea 4, byte 4
+C 0x84C2 linea 4, byte 5
+C 0x84C4 HL, en el destino
+C 0x84C5 una linea mas abajo en la copia
+C 0x84C6 linea 5: el primer byte ya tiene algo
+C 0x84C7 se junta con lo de la pieza de al lado
+C 0x84C8 lo deja en la copia
+C 0x84C9 el byte siguiente de la pieza
+C 0x84CA el byte siguiente de la copia
+C 0x84CB HL, otra vez en la pieza
+C 0x84CC linea 5, byte 2
+C 0x84CE linea 5, byte 3
+C 0x84D0 linea 5, byte 4
+C 0x84D2 linea 5, byte 5
+C 0x84D4 HL, en el destino
+C 0x84D5 una linea mas abajo en la copia
+C 0x84D6 linea 6: el primer byte ya tiene algo
+C 0x84D7 se junta con lo de la pieza de al lado
+C 0x84D8 lo deja en la copia
+C 0x84D9 el byte siguiente de la pieza
+C 0x84DA el byte siguiente de la copia
+C 0x84DB HL, otra vez en la pieza
+C 0x84DC linea 6, byte 2
+C 0x84DE linea 6, byte 3
+C 0x84E0 linea 6, byte 4
+C 0x84E2 linea 6, byte 5
+C 0x84E4 HL, en el destino
+C 0x84E5 una linea mas abajo en la copia
+C 0x84E6 linea 7: el primer byte ya tiene algo
+C 0x84E7 se junta con lo de la pieza de al lado
+C 0x84E8 lo deja en la copia
+C 0x84E9 el byte siguiente de la pieza
+C 0x84EA el byte siguiente de la copia
+C 0x84EB HL, otra vez en la pieza
+C 0x84EC linea 7, byte 2
+C 0x84EE linea 7, byte 3
+C 0x84F0 linea 7, byte 4
+C 0x84F2 linea 7, byte 5
+C 0x84F4 HL, en el destino
+C 0x84F5 una linea mas abajo en la copia
+C 0x84F6 linea 8: el primer byte ya tiene algo
+C 0x84F7 se junta con lo de la pieza de al lado
+C 0x84F8 lo deja en la copia
+C 0x84F9 el byte siguiente de la pieza
+C 0x84FA el byte siguiente de la copia
+C 0x84FB HL, otra vez en la pieza
+C 0x84FC linea 8, byte 2
+C 0x84FE linea 8, byte 3
+C 0x8500 linea 8, byte 4
+C 0x8502 linea 8, byte 5
+C 0x8504 HL, en el destino
+C 0x8505 una linea mas abajo en la copia
+C 0x8506 linea 9: el primer byte ya tiene algo
+C 0x8507 se junta con lo de la pieza de al lado
+C 0x8508 lo deja en la copia
+C 0x8509 el byte siguiente de la pieza
+C 0x850A el byte siguiente de la copia
+C 0x850B HL, otra vez en la pieza
+C 0x850C linea 9, byte 2
+C 0x850E linea 9, byte 3
+C 0x8510 linea 9, byte 4
+C 0x8512 linea 9, byte 5
+C 0x8514 HL, en el destino
+C 0x8515 una linea mas abajo en la copia
+C 0x8516 linea 10: el primer byte ya tiene algo
+C 0x8517 se junta con lo de la pieza de al lado
+C 0x8518 lo deja en la copia
+C 0x8519 el byte siguiente de la pieza
+C 0x851A el byte siguiente de la copia
+C 0x851B HL, otra vez en la pieza
+C 0x851C linea 10, byte 2
+C 0x851E linea 10, byte 3
+C 0x8520 linea 10, byte 4
+C 0x8522 linea 10, byte 5
+C 0x8524 HL, en el destino
+C 0x8525 una linea mas abajo en la copia
+C 0x8526 linea 11: el primer byte ya tiene algo
+C 0x8527 se junta con lo de la pieza de al lado
+C 0x8528 lo deja en la copia
+C 0x8529 el byte siguiente de la pieza
+C 0x852A el byte siguiente de la copia
+C 0x852B HL, otra vez en la pieza
+C 0x852C linea 11, byte 2
+C 0x852E linea 11, byte 3
+C 0x8530 linea 11, byte 4
+C 0x8532 linea 11, byte 5
+C 0x8534 HL, en el destino
+C 0x8535 una linea mas abajo en la copia
+C 0x8536 linea 12: el primer byte ya tiene algo
+C 0x8537 se junta con lo de la pieza de al lado
+C 0x8538 lo deja en la copia
+C 0x8539 el byte siguiente de la pieza
+C 0x853A el byte siguiente de la copia
+C 0x853B HL, otra vez en la pieza
+C 0x853C linea 12, byte 2
+C 0x853E linea 12, byte 3
+C 0x8540 linea 12, byte 4
+C 0x8542 linea 12, byte 5
+C 0x8544 HL, en el destino
+C 0x8545 una linea mas abajo en la copia
+C 0x8546 linea 13: el primer byte ya tiene algo
+C 0x8547 se junta con lo de la pieza de al lado
+C 0x8548 lo deja en la copia
+C 0x8549 el byte siguiente de la pieza
+C 0x854A el byte siguiente de la copia
+C 0x854B HL, otra vez en la pieza
+C 0x854C linea 13, byte 2
+C 0x854E linea 13, byte 3
+C 0x8550 linea 13, byte 4
+C 0x8552 linea 13, byte 5
+C 0x8554 HL, en el destino
+C 0x8555 una linea mas abajo en la copia
+C 0x8556 linea 14: el primer byte ya tiene algo
+C 0x8557 se junta con lo de la pieza de al lado
+C 0x8558 lo deja en la copia
+C 0x8559 el byte siguiente de la pieza
+C 0x855A el byte siguiente de la copia
+C 0x855B HL, otra vez en la pieza
+C 0x855C linea 14, byte 2
+C 0x855E linea 14, byte 3
+C 0x8560 linea 14, byte 4
+C 0x8562 linea 14, byte 5
+C 0x8564 HL, en el destino
+C 0x8565 una linea mas abajo en la copia
+C 0x8566 linea 15: el primer byte ya tiene algo
+C 0x8567 se junta con lo de la pieza de al lado
+C 0x8568 lo deja en la copia
+C 0x8569 el byte siguiente de la pieza
+C 0x856A el byte siguiente de la copia
+C 0x856B HL, otra vez en la pieza
+C 0x856C linea 15, byte 2
+C 0x856E linea 15, byte 3
+C 0x8570 linea 15, byte 4
+C 0x8572 linea 15, byte 5
+C 0x8574 HL, en el destino
+C 0x8575 una linea mas abajo en la copia
+C 0x8576 linea 16: el primer byte ya tiene algo
+C 0x8577 se junta con lo de la pieza de al lado
+C 0x8578 lo deja en la copia
+C 0x8579 el byte siguiente de la pieza
+C 0x857A el byte siguiente de la copia
+C 0x857B HL, otra vez en la pieza
+C 0x857C linea 16, byte 2
+C 0x857E linea 16, byte 3
+C 0x8580 linea 16, byte 4
+C 0x8582 linea 16, byte 5
+C 0x8584 HL, en el destino
+C 0x8585 una linea mas abajo en la copia
+C 0x8586 linea 17: el primer byte ya tiene algo
+C 0x8587 se junta con lo de la pieza de al lado
+C 0x8588 lo deja en la copia
+C 0x8589 el byte siguiente de la pieza
+C 0x858A el byte siguiente de la copia
+C 0x858B HL, otra vez en la pieza
+C 0x858C linea 17, byte 2
+C 0x858E linea 17, byte 3
+C 0x8590 linea 17, byte 4
+C 0x8592 linea 17, byte 5
+C 0x8594 HL, en el destino
+C 0x8595 una linea mas abajo en la copia
+C 0x8596 linea 18: el primer byte ya tiene algo
+C 0x8597 se junta con lo de la pieza de al lado
+C 0x8598 lo deja en la copia
+C 0x8599 el byte siguiente de la pieza
+C 0x859A el byte siguiente de la copia
+C 0x859B HL, otra vez en la pieza
+C 0x859C linea 18, byte 2
+C 0x859E linea 18, byte 3
+C 0x85A0 linea 18, byte 4
+C 0x85A2 linea 18, byte 5
+C 0x85A4 HL, en el destino
+C 0x85A5 una linea mas abajo en la copia
+C 0x85A6 linea 19: el primer byte ya tiene algo
+C 0x85A7 se junta con lo de la pieza de al lado
+C 0x85A8 lo deja en la copia
+C 0x85A9 el byte siguiente de la pieza
+C 0x85AA el byte siguiente de la copia
+C 0x85AB HL, otra vez en la pieza
+C 0x85AC linea 19, byte 2
+C 0x85AE linea 19, byte 3
+C 0x85B0 linea 19, byte 4
+C 0x85B2 linea 19, byte 5
+C 0x85B4 HL, en el destino
+C 0x85B5 una linea mas abajo en la copia
+C 0x85B6 linea 20: el primer byte ya tiene algo
+C 0x85B7 se junta con lo de la pieza de al lado
+C 0x85B8 lo deja en la copia
+C 0x85B9 el byte siguiente de la pieza
+C 0x85BA el byte siguiente de la copia
+C 0x85BB HL, otra vez en la pieza
+C 0x85BC linea 20, byte 2
+C 0x85BE linea 20, byte 3
+C 0x85C0 linea 20, byte 4
+C 0x85C2 linea 20, byte 5
+C 0x85C4 HL, en el destino
+C 0x85C5 una linea mas abajo en la copia
+C 0x85C6 linea 21: el primer byte ya tiene algo
+C 0x85C7 se junta con lo de la pieza de al lado
+C 0x85C8 lo deja en la copia
+C 0x85C9 el byte siguiente de la pieza
+C 0x85CA el byte siguiente de la copia
+C 0x85CB HL, otra vez en la pieza
+C 0x85CC linea 21, byte 2
+C 0x85CE linea 21, byte 3
+C 0x85D0 linea 21, byte 4
+C 0x85D2 linea 21, byte 5
+C 0x85D4 HL, en el destino
+C 0x85D5 una linea mas abajo en la copia
+C 0x85D6 linea 22: el primer byte ya tiene algo
+C 0x85D7 se junta con lo de la pieza de al lado
+C 0x85D8 lo deja en la copia
+C 0x85D9 el byte siguiente de la pieza
+C 0x85DA el byte siguiente de la copia
+C 0x85DB HL, otra vez en la pieza
+C 0x85DC linea 22, byte 2
+C 0x85DE linea 22, byte 3
+C 0x85E0 linea 22, byte 4
+C 0x85E2 linea 22, byte 5
+C 0x85E4 HL, en el destino
+C 0x85E5 una linea mas abajo en la copia
+C 0x85E6 linea 23: el primer byte ya tiene algo
+C 0x85E7 se junta con lo de la pieza de al lado
+C 0x85E8 lo deja en la copia
+C 0x85E9 el byte siguiente de la pieza
+C 0x85EA el byte siguiente de la copia
+C 0x85EB HL, otra vez en la pieza
+C 0x85EC linea 23, byte 2
+C 0x85EE linea 23, byte 3
+C 0x85F0 linea 23, byte 4
+C 0x85F2 linea 23, byte 5
+C 0x85F4 HL, en el destino
+C 0x85F5 una linea mas abajo en la copia
+C 0x85F6 linea 24: el primer byte ya tiene algo
+C 0x85F7 se junta con lo de la pieza de al lado
+C 0x85F8 lo deja en la copia
+C 0x85F9 el byte siguiente de la pieza
+C 0x85FA el byte siguiente de la copia
+C 0x85FB HL, otra vez en la pieza
+C 0x85FC linea 24, byte 2
+C 0x85FE linea 24, byte 3
+C 0x8600 linea 24, byte 4
+C 0x8602 linea 24, byte 5
+C 0x8604 HL, en el destino
+C 0x8605 una linea mas abajo en la copia
+C 0x8606 linea 25: el primer byte ya tiene algo
+C 0x8607 se junta con lo de la pieza de al lado
+C 0x8608 lo deja en la copia
+C 0x8609 el byte siguiente de la pieza
+C 0x860A el byte siguiente de la copia
+C 0x860B HL, otra vez en la pieza
+C 0x860C linea 25, byte 2
+C 0x860E linea 25, byte 3
+C 0x8610 linea 25, byte 4
+C 0x8612 linea 25, byte 5
+C 0x8614 HL, en el destino
+C 0x8615 una linea mas abajo en la copia
+C 0x8616 linea 26: el primer byte ya tiene algo
+C 0x8617 se junta con lo de la pieza de al lado
+C 0x8618 lo deja en la copia
+C 0x8619 el byte siguiente de la pieza
+C 0x861A el byte siguiente de la copia
+C 0x861B HL, otra vez en la pieza
+C 0x861C linea 26, byte 2
+C 0x861E linea 26, byte 3
+C 0x8620 linea 26, byte 4
+C 0x8622 linea 26, byte 5
+C 0x8624 HL, en el destino
+C 0x8625 una linea mas abajo en la copia
+C 0x8626 linea 27: el primer byte ya tiene algo
+C 0x8627 se junta con lo de la pieza de al lado
+C 0x8628 lo deja en la copia
+C 0x8629 el byte siguiente de la pieza
+C 0x862A el byte siguiente de la copia
+C 0x862B HL, otra vez en la pieza
+C 0x862C linea 27, byte 2
+C 0x862E linea 27, byte 3
+C 0x8630 linea 27, byte 4
+C 0x8632 linea 27, byte 5
+C 0x8634 HL, en el destino
+C 0x8635 una linea mas abajo en la copia
+C 0x8636 linea 28: el primer byte ya tiene algo
+C 0x8637 se junta con lo de la pieza de al lado
+C 0x8638 lo deja en la copia
+C 0x8639 el byte siguiente de la pieza
+C 0x863A el byte siguiente de la copia
+C 0x863B HL, otra vez en la pieza
+C 0x863C linea 28, byte 2
+C 0x863E linea 28, byte 3
+C 0x8640 linea 28, byte 4
+C 0x8642 linea 28, byte 5
+C 0x8644 HL, en el destino
+C 0x8645 una linea mas abajo en la copia
+C 0x8646 linea 29: el primer byte ya tiene algo
+C 0x8647 se junta con lo de la pieza de al lado
+C 0x8648 lo deja en la copia
+C 0x8649 el byte siguiente de la pieza
+C 0x864A el byte siguiente de la copia
+C 0x864B HL, otra vez en la pieza
+C 0x864C linea 29, byte 2
+C 0x864E linea 29, byte 3
+C 0x8650 linea 29, byte 4
+C 0x8652 linea 29, byte 5
+C 0x8654 HL, en el destino
+C 0x8655 una linea mas abajo en la copia
+C 0x8656 linea 30: el primer byte ya tiene algo
+C 0x8657 se junta con lo de la pieza de al lado
+C 0x8658 lo deja en la copia
+C 0x8659 el byte siguiente de la pieza
+C 0x865A el byte siguiente de la copia
+C 0x865B HL, otra vez en la pieza
+C 0x865C linea 30, byte 2
+C 0x865E linea 30, byte 3
+C 0x8660 linea 30, byte 4
+C 0x8662 linea 30, byte 5
+C 0x8664 HL, en el destino
+C 0x8665 una linea mas abajo en la copia
+C 0x8666 linea 31: el primer byte ya tiene algo
+C 0x8667 se junta con lo de la pieza de al lado
+C 0x8668 lo deja en la copia
+C 0x8669 el byte siguiente de la pieza
+C 0x866A el byte siguiente de la copia
+C 0x866B HL, otra vez en la pieza
+C 0x866C linea 31, byte 2
+C 0x866E linea 31, byte 3
+C 0x8670 linea 31, byte 4
+C 0x8672 linea 31, byte 5
+C 0x8674 HL, en el destino
+C 0x8675 una linea mas abajo en la copia
+C 0x8676 linea 32: el primer byte ya tiene algo
+C 0x8677 se junta con lo de la pieza de al lado
+C 0x8678 lo deja en la copia
+C 0x8679 el byte siguiente de la pieza
+C 0x867A el byte siguiente de la copia
+C 0x867B HL, otra vez en la pieza
+C 0x867C linea 32, byte 2
+C 0x867E linea 32, byte 3
+C 0x8680 linea 32, byte 4
+C 0x8682 linea 32, byte 5
+C 0x8684 HL, en el destino
+C 0x8685 una linea mas abajo en la copia
+C 0x8686 HL, otra vez en la pieza
+C 0x875B los otros registros llevan el sitio
+C 0x875C por el lado que se abre entra un 1: ahi se ve el fondo
+C 0x875D dos bytes de la figura
+C 0x875E dos bytes de la figura
+C 0x8760 un punto a la derecha
+C 0x8761 un punto a la derecha
+C 0x8763 un punto a la derecha
+C 0x8765 un punto a la derecha
+C 0x8768 a la copia
+C 0x8769 el byte de la derecha
+C 0x876B el fondo, por los huecos de la mascara
+C 0x876C a la copia
+C 0x876D el byte de la derecha
+C 0x876F el fondo, por los huecos de la mascara
+C 0x8770 a la copia
+C 0x8771 el byte de la derecha
+C 0x8773 el fondo, por los huecos de la mascara
+C 0x8774 a la copia
+C 0x8775 y en el dibujo entra un 0
+C 0x8776 dos bytes de la figura
+C 0x8777 dos bytes de la figura
+C 0x8779 un punto a la derecha
+C 0x877B un punto a la derecha
+C 0x877D un punto a la derecha
+C 0x877F un punto a la derecha
+C 0x8781 a la copia
+C 0x8782 el byte de la izquierda
+C 0x8784 y encima, el dibujo
+C 0x8785 a la copia
+C 0x8786 el byte de la izquierda
+C 0x8788 y encima, el dibujo
+C 0x8789 a la copia
+C 0x878A el byte de la izquierda
+C 0x878C y encima, el dibujo
+C 0x878D a la copia
+C 0x878E la linea de abajo
+C 0x8792 los otros registros llevan el sitio
+C 0x8798 los otros registros llevan el sitio
+C 0x8799 dos bytes de la figura
+C 0x879A dos bytes de la figura
+C 0x879B por el lado que se abre entra un 1: ahi se ve el fondo
+C 0x879D un punto a la izquierda
+C 0x879F un punto a la izquierda
+C 0x87A1 un punto a la izquierda
+C 0x87A3 un punto a la izquierda
+C 0x87A4 el fondo, por los huecos de la mascara
+C 0x87A5 a la copia
+C 0x87A6 el byte de la derecha
+C 0x87A8 el fondo, por los huecos de la mascara
+C 0x87A9 a la copia
+C 0x87AA el byte de la derecha
+C 0x87AC el fondo, por los huecos de la mascara
+C 0x87AD a la copia
+C 0x87AE el byte de la derecha
+C 0x87B0 el fondo, por los huecos de la mascara
+C 0x87B1 a la copia
+C 0x87B2 y en el dibujo entra un 0
+C 0x87B3 dos bytes de la figura
+C 0x87B4 dos bytes de la figura
+C 0x87B5 un punto a la izquierda
+C 0x87B7 un punto a la izquierda
+C 0x87B9 un punto a la izquierda
+C 0x87BB un punto a la izquierda
+C 0x87BE y encima, el dibujo
+C 0x87BF a la copia
+C 0x87C0 el byte de la izquierda
+C 0x87C2 y encima, el dibujo
+C 0x87C3 a la copia
+C 0x87C4 el byte de la izquierda
+C 0x87C6 y encima, el dibujo
+C 0x87C7 a la copia
+C 0x87C8 el byte de la izquierda
+C 0x87CA y encima, el dibujo
+C 0x87CB a la copia
+C 0x87CC la linea de abajo
+C 0x87D0 los otros registros llevan el sitio
+C 0x87D8 los otros registros llevan el sitio
+C 0x87D9 dos bytes de la figura
+C 0x87DA dos bytes de la figura
+C 0x87DC el fondo, por los huecos de la mascara
+C 0x87DD a la copia
+C 0x87DE el byte de la derecha
+C 0x87E0 el fondo, por los huecos de la mascara
+C 0x87E1 a la copia
+C 0x87E2 el byte de la derecha
+C 0x87E4 el fondo, por los huecos de la mascara
+C 0x87E5 a la copia
+C 0x87E6 el byte de la derecha
+C 0x87E8 el fondo, por los huecos de la mascara
+C 0x87E9 a la copia
+C 0x87EA dos bytes de la figura
+C 0x87EB dos bytes de la figura
+C 0x87ED y encima, el dibujo
+C 0x87EE a la copia
+C 0x87EF el byte de la izquierda
+C 0x87F1 y encima, el dibujo
+C 0x87F2 a la copia
+C 0x87F3 el byte de la izquierda
+C 0x87F5 y encima, el dibujo
+C 0x87F6 a la copia
+C 0x87F7 el byte de la izquierda
+C 0x87F9 y encima, el dibujo
+C 0x87FA a la copia
+C 0x87FB la linea de abajo
+C 0x87FF los otros registros llevan el sitio
+C 0x8812 los otros registros llevan el sitio
+C 0x8813 por el lado que se abre entra un 1: ahi se ve el fondo
+C 0x8814 dos bytes de la figura
+C 0x8815 dos bytes de la figura
+C 0x8817 un punto a la derecha
+C 0x8818 un punto a la derecha
+C 0x881A un punto a la derecha
+C 0x881C el fondo, por los huecos de la mascara
+C 0x881D a la copia
+C 0x881E el byte de la derecha
+C 0x8820 el fondo, por los huecos de la mascara
+C 0x8821 a la copia
+C 0x8822 el byte de la derecha
+C 0x8824 el fondo, por los huecos de la mascara
+C 0x8825 a la copia
+C 0x8826 dos bytes de la figura
+C 0x8827 y en el dibujo entra un 0
+C 0x8829 un punto a la derecha
+C 0x882B un punto a la derecha
+C 0x882D un punto a la derecha
+C 0x882E y encima, el dibujo
+C 0x882F a la copia
+C 0x8830 el byte de la izquierda
+C 0x8832 y encima, el dibujo
+C 0x8833 a la copia
+C 0x8834 el byte de la izquierda
+C 0x8836 y encima, el dibujo
+C 0x8837 a la copia
+C 0x8838 la linea de abajo
+C 0x883C los otros registros llevan el sitio
+C 0x8842 los otros registros llevan el sitio
+C 0x8843 por el lado que se abre entra un 1: ahi se ve el fondo
+C 0x8844 dos bytes de la figura
+C 0x8845 dos bytes de la figura
+C 0x8847 un punto a la izquierda
+C 0x8849 un punto a la izquierda
+C 0x884B un punto a la izquierda
+C 0x884C el fondo, por los huecos de la mascara
+C 0x884D a la copia
+C 0x884E el byte de la derecha
+C 0x8850 el fondo, por los huecos de la mascara
+C 0x8851 a la copia
+C 0x8852 el byte de la derecha
+C 0x8854 el fondo, por los huecos de la mascara
+C 0x8855 a la copia
+C 0x8856 dos bytes de la figura
+C 0x8857 y en el dibujo entra un 0
+C 0x8858 un punto a la izquierda
+C 0x885A un punto a la izquierda
+C 0x885C un punto a la izquierda
+C 0x885F y encima, el dibujo
+C 0x8860 a la copia
+C 0x8861 el byte de la izquierda
+C 0x8863 y encima, el dibujo
+C 0x8864 a la copia
+C 0x8865 el byte de la izquierda
+C 0x8867 y encima, el dibujo
+C 0x8868 a la copia
+C 0x8869 la linea de abajo
+C 0x886D los otros registros llevan el sitio
+C 0x8873 los otros registros llevan el sitio
+C 0x8874 dos bytes de la figura
+C 0x8875 dos bytes de la figura
+C 0x8877 el fondo, por los huecos de la mascara
+C 0x8878 a la copia
+C 0x8879 el byte de la derecha
+C 0x887B el fondo, por los huecos de la mascara
+C 0x887C a la copia
+C 0x887D el byte de la derecha
+C 0x887F el fondo, por los huecos de la mascara
+C 0x8880 a la copia
+C 0x8881 dos bytes de la figura
+C 0x8883 y encima, el dibujo
+C 0x8884 a la copia
+C 0x8885 el byte de la izquierda
+C 0x8887 y encima, el dibujo
+C 0x8888 a la copia
+C 0x8889 el byte de la izquierda
+C 0x888B y encima, el dibujo
+C 0x888C a la copia
+C 0x888D la linea de abajo
+C 0x8891 los otros registros llevan el sitio
+C 0x88A3 los otros registros llevan el sitio
+C 0x88A4 por el lado que se abre entra un 1: ahi se ve el fondo
+C 0x88A5 dos bytes de la figura
+C 0x88A6 dos bytes de la figura
+C 0x88A8 un punto a la derecha
+C 0x88A9 un punto a la derecha
+C 0x88AB el fondo, por los huecos de la mascara
+C 0x88AC a la copia
+C 0x88AD el byte de la derecha
+C 0x88AF el fondo, por los huecos de la mascara
+C 0x88B0 a la copia
+C 0x88B1 y en el dibujo entra un 0
+C 0x88B3 un punto a la derecha
+C 0x88B5 un punto a la derecha
+C 0x88B6 y encima, el dibujo
+C 0x88B7 a la copia
+C 0x88B8 el byte de la izquierda
+C 0x88BA y encima, el dibujo
+C 0x88BB a la copia
+C 0x88BC la linea de abajo
+C 0x88C0 los otros registros llevan el sitio
+C 0x88C6 los otros registros llevan el sitio
+C 0x88C7 por el lado que se abre entra un 1: ahi se ve el fondo
+C 0x88C8 dos bytes de la figura
+C 0x88C9 dos bytes de la figura
+C 0x88CB un punto a la izquierda
+C 0x88CD un punto a la izquierda
+C 0x88CE el fondo, por los huecos de la mascara
+C 0x88CF a la copia
+C 0x88D0 el byte de la derecha
+C 0x88D2 el fondo, por los huecos de la mascara
+C 0x88D3 a la copia
+C 0x88D4 y en el dibujo entra un 0
+C 0x88D5 un punto a la izquierda
+C 0x88D7 un punto a la izquierda
+C 0x88DA y encima, el dibujo
+C 0x88DB a la copia
+C 0x88DC el byte de la izquierda
+C 0x88DE y encima, el dibujo
+C 0x88DF a la copia
+C 0x88E0 la linea de abajo
+C 0x88E4 los otros registros llevan el sitio
+C 0x88EB los otros registros llevan el sitio
+C 0x88ED dos bytes de la figura
+C 0x88EF el fondo, por los huecos de la mascara
+C 0x88F0 a la copia
+C 0x88F1 el byte de la derecha
+C 0x88F3 el fondo, por los huecos de la mascara
+C 0x88F4 a la copia
+C 0x88F5 dos bytes de la figura
+C 0x88F7 y encima, el dibujo
+C 0x88F8 a la copia
+C 0x88F9 el byte de la izquierda
+C 0x88FB y encima, el dibujo
+C 0x88FC a la copia
+C 0x88FD la linea de abajo
+C 0x8907 los otros registros llevan el sitio
+C 0x8909 dos bytes de la figura
+C 0x890B el fondo, por los huecos de la mascara
+C 0x890C a la copia
+C 0x890E y encima, el dibujo
+C 0x890F a la copia
+C 0x8910 la linea de abajo
+C 0x8005 debajo de 0x8000, donde sobran unos bytes detras del mapa
+C 0x8015 la pila, desde el principio
+C 0x8018 empieza la demostracion
+C 0x801D 255 vueltas antes de cambiar de calle
+C 0x8033 la primera calle
+C 0x8045 de 1 a 32
+C 0x804A cuatro casillas por columna
+C 0x8068 empieza en la primera calle
+C 0x806B y los letreros, desde el principio
+C 0x8079 la RAM de la pagina 0, donde estaba la BIOS
+C 0x807C otra vez lo mismo
+C 0x8090 las fichas de todos y las de las balas
+C 0x809C desde dos columnas antes de la primera calle
+C 0x809F 1324 casillas: las cuatro calles
+C 0x80A3 quita las marcas de la partida anterior
+C 0x80A5 de la 0x14 a la 0x16 son ventanas
+C 0x80B0 cerrada sale el doble de veces que cada una de las otras
+C 0x8118 en la demostracion no se llega aqui: nadie choca
+C 0x8142 ya se ha dado por acabada: se esta deshaciendo la escena
+C 0x8147 el borde derecho de la escena: siete columnas mas alla
+C 0x815F el borde derecho, en 0x7F44: se acabo la cuarta calle
+C 0x8191 cuatro como mucho: las butacas que hay
+C 0x81A4 en esta calle va en coche
+C 0x81AC 430 vueltas: unos 38 segundos
+C 0x81D9 en esta calle va en coche
+C 0x81F2 en esta calle va a pie
+C 0x81F5 donde el Spectrum tiene los colores de la pantalla
+C 0x81F8 ocho vueltas: hasta apagarse
+C 0x81FC 767 casillas
+C 0x8201 el papel de esa casilla
+C 0x8248 de la quinta y la sexta solo queda la lista
+C 0x8275 22 piezas, contando la cero
+C 0x828D dos bytes por direccion
+C 0x82A7 32 lineas
+C 0x82AE el quinto byte, negro, para lo que se salga
+C 0x82CF 160 bytes: una copia de 32 lineas de cinco bytes
+C 0x82F8 32 lineas
+C 0x82FD al ultimo byte de la linea
+C 0x8313 SP hace de numero que sumar: no se usa la pila mientras
+C 0x8317 28: de un trozo al de la linea siguiente
+C 0x847F SP hace de numero que sumar: no se usa la pila mientras
+C 0x8483 27: con el INC de antes, una linea entera
+C 0x868D 16 lineas
+C 0x869B 63 bytes detras: la columna de la derecha
+C 0x86A2 cada RLD corre cuatro puntos
+C 0x86B8 16 lineas
+C 0x86CD lo que sale por un lado entra por el otro
+C 0x86E0 la pila escribe hacia atras: del final al principio
+C 0x86E2 16 lineas
+C 0x86EC ocho veces cuatro bytes: una linea entera
+C 0x870A por 32: una linea son 32 bytes
+C 0x8715 0x3A00: la copia de la pantalla
+C 0x8725 cuatro bytes por figura
+C 0x873E la mascara y el dibujo se leen con POP, de dos en dos bytes
+C 0x8767 la mascara deja el fondo
+C 0x8780 y encima, el dibujo
+C 0x8783 el dibujo se pone de derecha a izquierda
+C 0x8919 seis fichas
+C 0x895C por debajo de cero: tres bombas ha recibido
+C 0x89C9 en el muro los dos, o los dos en la acera
+C 0x89CF a la izquierda del protagonista no se agacha
+C 0x8A6F de dos en dos dibujos: anda el doble
+C 0x8B13 de dos en dos dibujos: anda el doble
+C 0x8B49 40 vueltas
+C 0x8B68 reservada: todavia no se ve ni avanza
+C 0x8B83 IY deja de ser el protagonista para los enemigos que quedan en esta vuelta
+C 0x8B9A la primera reservada que encuentra, sea de quien sea
+C 0x8BB9 la ventana abierta del todo
+C 0x8BC8 la pieza siguiente es la misma ventana, mas abierta
+C 0x8BDC sin perder las marcas
+C 0x8BEA justo encima del protagonista, que siempre esta en la 15
+C 0x8BFA tiene que estar mas de doce puntos por debajo para apuntar en diagonal
+C 0x8C6B reservada
+C 0x8C70 si no habia sitio, lo intenta en la vuelta siguiente
+C 0x8C7F solo desde las ventanas altas
+C 0x8C88 la mitad de las veces
+C 0x8CA7 IY es la bala; o el protagonista, si la reserva no llego a mirar nada
+C 0x8DB3 ya es un asomado, en el agujero
+C 0x8DF7 de las figuras 0x23 y 0x24, a las 0x15 y 0x16
+C 0x8E39 cuando ya cabe la mitad de atras
+C 0x8E66 0, 32, 64 o 96
+C 0x8ECF bajo: a la altura del cuerpo
+C 0x8ED1 hacia la derecha
+C 0x8ED3 desde detras de su morro
+C 0x8F00 a ras de suelo: le da al tumbado
+C 0x8F20 bajo: a la altura del cuerpo
+C 0x8F22 hacia la izquierda
+C 0x8F24 desde el borde derecho
+C 0x8F28 a ras de suelo: le da al tumbado
+C 0x8F61 30 bytes cada una
+C 0x8F82 la bomba que cae puede pasarse de abajo
+C 0x8FBC cuantos bytes, menos el primero
+C 0x900F de pie, las dos alturas tal cual
+C 0x9013 tumbado: su altura esta veinte puntos mas abajo
+C 0x90C2 veinte vueltas y se queda sin el
+C 0x90F1 cuatro balas
+C 0x91C7 siete de aguante: a la tercera se queda en menos dos
+C 0x91CC quince vueltas parpadeando, sin que le entre otra
+C 0x91F2 IX es la ficha del sexto enemigo: si esta libre, un cero, y suena ya
+C 0x9238 los cuatro primeros huecos son los suyos
+C 0x92C7 las direcciones van en los cuatro bits altos
+C 0x932F abajo del todo
+C 0x933E 55 vueltas de fuego, contando desde la siguiente
+C 0x9363 siempre en la misma columna: lo que se mueve es la calle
+C 0x93CE la pieza de los escalones
+C 0x93DD se queda arriba, en el muro
+C 0x9415 reservada, para que busque hueco
+C 0x941A nadie la vuelve a poner a cero aqui: el enemigo que dispare despues lo encuentra puesto
+C 0x9447 la altura del muro
+C 0x9469 quita la izquierda
+C 0x94C3 dieciseis vueltas: ocho subiendo y ocho bajando
+C 0x9500 fuera el bit 3, el de arriba
+C 0x9560 tumbado en el muro
+C 0x9564 tumbado en la acera
+C 0x9592 la columna en la que esta
+C 0x959A la pieza de los escalones
+C 0x95FB cuatro puntos mas alto: el dibujo mide mas
+C 0x9632 no se dispara en vueltas seguidas
+C 0x963D bala que ya avanza
+C 0x9665 lee un byte del propio programa, y siempre saca 0xCD
+C 0x96B4 menos de 17 lineas: el tumbado
+C 0x973F espera a que no quede nadie en la calle
+C 0x9791 en la segunda y la tercera calle, con tres andando no salen mas
+C 0x979F el decorado, en uno de los tres sitios en que cuadra
+C 0x97AD tres columnas mas alla
+C 0x97AE la fila, de 0 a 3
+C 0x97B0 la columna, de 1 a 3
+C 0x97EF marcada: aqui ya hay uno
+C 0x9820 la altura de la fila de arriba
+C 0x98AB la altura de la segunda fila
+C 0x98B0 la altura de la tercera
+C 0x98DC la fila de abajo de la columna que entra por la derecha
+C 0x990C la fila de abajo de la columna que entra por la izquierda
+C 0x9921 el muro
+C 0x9925 el ladrillo liso
+C 0x9929 tira la direccion de vuelta: no vuelve a quien llamo
+C 0x9964 la primera vez, que se ponga a andar desde el primer dibujo
+C 0x9980 en la primera y la cuarta calle, la mitad van por el muro
+C 0x99CE un byte cualquiera de la memoria
+C 0x99E3 al caer, parpadea
+C 0x9A85 menos de 21 vueltas: parpadea
+C 0x9ACE siete, y las balas son ocho: la cuarta de ellos no se dibuja
+C 0x9B03 la escena se queda en azul un quinto de segundo
+C 0x9B1E y no hay mas: el juego no tiene final
+C 0x9B2F lo que cambian H y V: con un AND A no se quita
+C 0x9B37 diez veces
+C 0x9B3C un octavo de segundo
+C 0x9B44 la cuenta de veces que faltan
+C 0x9B47 una menos
+C 0x9B48 acaba en cero: vuelve a tener bomba
+C 0x9B4D la cuenta de veces que faltan
+C 0x9B59 la columna 3 del ultimo tercio, linea 40
+C 0x9B7A el hueco se ve un momento: por eso parpadean
+C 0x9BB0 los bytes de las dos columnas van alternos
+C 0x9BBE el puerto de datos del VDP
+C 0x9BD7 cuarenta milesimas en cada paso
+C 0x9BE7 un punto menos por la izquierda de cada byte
+C 0x9BE9 y un punto menos por la derecha en la linea siguiente
+C 0x9C00 dos puntos menos
+C 0x9C06 tres puntos menos
+C 0x9C0C cuatro
+C 0x9C12 cinco
+C 0x9C18 seis
+C 0x9C1E siete
+C 0x9C24 nada
+C 0x9C64 32 bytes
+C 0x9C6D otros 32
+C 0x9C78 los colores de toda la pantalla
+C 0x9C7E tinta negra sobre papel azul: todo el teatro se tinie
+C 0x9C87 la tinta
+C 0x9C8B el papel y el brillo
+C 0x9C91 el brillo, que vale para los dos
+C 0x9CA3 la tinta, a la mitad alta
+C 0x9CA7 y el papel abajo
+C 0x9CC1 lineas de 32 bytes, seguidas dentro de cada casilla
+C 0x9CC4 el puerto de datos del VDP
+C 0x9CD7 la linea siguiente de la casilla
+C 0x9CF2 desde aqui estan los colores
+C 0x9FFE blanco sobre negro
+C 0xA0A3 21 veces 256
+C 0xA0BA hasta 102, los creditos
+C 0xA0D9 el elegido parpadea
+C 0xA181 la primera linea de la letra siempre es negra
+C 0xA1C5 el numero del registro, detras de su valor
+C 0xA1F8 de ocho en ocho: el de debajo es el siguiente
+C 0xA206 enciende la pantalla
+C 0xA25D el registro 7: tono y ruido
+C 0xA263 los puertos de la palanca, de entrada
+C 0xA26D el registro 14: la palanca
+C 0xA294 abajo y disparo a la vez
+C 0xA29D pasa a ser la bomba
+C 0xA2B9 las filas de arriba no se tocan
+C 0xA2C6 nueve filas
+C 0xA2F4 0xA7 es AND A: las vidas no bajan
+C 0xA2FA lo cambia dentro de la instruccion que quita la vida
+C 0xA2FE DEC A: otra vez con vidas contadas
+C 0xA302 la cuarta columna: las cuatro primeras no se ven
+C 0xA324 64 lineas de cada columna
+C 0xA332 otra vez arriba, un byte mas alla
+C 0x8719 HL, el sitio en la copia
+C 0x8312 un RET que nadie usa
+C 0x95C2 un RET que nadie usa
+C 0x9FBF un RET que nadie usa
+C 0xA177 ocho bytes por letra
+C 0xA178 ocho bytes por letra
+C 0xA179 ocho bytes por letra
+C 0xA877 si no es la del VDP, no hay nada que hacer
+D 0x9CAB 0x9CBB colores_del_msx Los dieciseis del Spectrum, sin brillo y con el
+D 0xA095 0xA0A2 sonido_del_disparo Seis registros del chip y su valor
+D 0xA12E 0xA134 teclas_del_menu Fila y bit: T, J y C
+D 0xA1CE 0xA1D6 registros_del_VDP_al_empezar Del 7 al 0
+D 0xA24F 0xA259 teclas_de_la_partida Fila y bit: espacio, Q, A, O y P
+D 0xA259 0xA25D teclas_de_la_pausa Fila y bit: H y V
+D 0xA364 0xA369 marcas_de_la_partida Vidas, si ha acabado la calle, cual es, el tope de la izquierda y el disparo que suena
+D 0xA369 0xA3D1 donde_esta_cada_pieza 52 direcciones; las llena 0x9FC0
+D 0xA3D1 0xA439 donde_esta_cada_pieza_corrida 52 direcciones; las llena 0x8284
+D 0xA439 0xA451 variables Pila guardada, calle, posicion, mando
+D 0xA451 0xA45B dibujos_andando_a_la_derecha El protagonista, hasta un 255
+D 0xA45B 0xA465 dibujos_andando_a_la_izquierda El protagonista, hasta un 255
+D 0xA465 0xA46F dibujos_del_enemigo_a_la_derecha Hasta un 255
+D 0xA46F 0xA479 dibujos_del_enemigo_a_la_izquierda Hasta un 255
+D 0xA479 0xA48E variables_2 Animaciones, coche, figura en curso y esperas
+D 0xA48E 0xA4A4 piezas_de_la_primera_calle Las 22 que se corren
+D 0xA4A4 0xA4BA piezas_de_la_segunda_calle Las 22 que se corren
+D 0xA4BA 0xA4D0 piezas_de_la_tercera_calle Las 22 que se corren
+D 0xA4D0 0xA4E6 piezas_de_la_cuarta_calle Las 22 que se corren
+D 0xA4E6 0xA4EA piezas_de_dos_calles_que_no_estan Dos listas de dos bytes, para una quinta y una sexta calle
+D 0xA4EA 0xA516 textos_del_menu TECLADO, JOYSTICK, COMIENZO y PROGRAMADOR; la A es un cero
+D 0xA516 0xA5F9 fichas La del protagonista y las de los seis enemigos, de 30 bytes
+D 0xA5F9 0xA66E fichas_de_las_balas Nueve huecos de trece bytes: el primero no se usa, cuatro son suyas y cuatro de ellos
+D 0xA66E 0xA76E butacas Cuatro sitios: vacio y con su espectador, 32 bytes cada uno
+D 0xA76E 0xA846 letras Ocho bytes cada una, de la A a la Z con la Ñ
+D 0xACC6 0xAD86 periodos El periodo del chip para cada nota, 96
+D 0xAD86 0xADA4 ordenes_de_la_musica La rutina de cada orden, de 0x80 a 0x8E
+D 0xADA4 0xAE49 estado_de_la_musica La voz en curso, el tempo, la copia de los registros del chip y las tres fichas de 46 bytes
+D 0xAE49 0xAE52 vueltas_de_la_musica Por donde seguir tras cada frase, y el transporte de cada voz
+D 0xAE52 0xAEE8 instrumentos Diez, de quince bytes: envolventes de volumen y de tono
+D 0xAEE8 0xAEF4 instrumentos_de_ruido Dos, de seis bytes
+D 0xAEF4 0xAF1E donde_esta_cada_frase Veintiuna direcciones; de la 13 en adelante, todas la primera
+D 0xAF1E 0xB25D frases Las trece frases de la cancion
+D 0xB25D 0xB290 voz_A La partitura de la primera voz: el tempo y que frases toca
+D 0xB290 0xB2C5 voz_B La segunda
+D 0xB2C5 0xB2F8 voz_C La tercera
+D 0xB2F8 0xBB80 relleno_B2F8 Restos de la memoria al grabar la cinta
+D 0xBB80 0xBC34 figuras 45: donde esta, bytes de ancho y lineas
+D 0xBC34 0xBC74 adoquinado Dieciseis lineas de 32 puntos
+D 0xBC74 0xBD20 relleno_BC74 Sin uso visto
+D 0xBD20 0xDCE2 dibujos_de_las_figuras En cada linea, la mascara y luego el dibujo
+D 0xDCE2 0xDEA8 relleno_DCE2 Restos de la memoria al grabar la cinta
+D 0xDEA8 0xF8A8 piezas_del_decorado 52, de 32 por 32 puntos
+D 0xF8A8 0xF8E5 textos_de_los_creditos JOSE MANUEL MUÑOZ, GRAFISTA, ROBERTO P ACEBES, MUSICO y GOMINOLAS
+D 0xF8E5 0xF900 relleno_F8E5 Lo que habia en la memoria al grabar la cinta: se lee cont

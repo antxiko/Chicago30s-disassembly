@@ -1,0 +1,17 @@
+C 0x883E la tinta
+C 0x8840 el bit del brillo
+C 0x8844 los ocho colores con brillo
+C 0x8857 el papel
+C 0x885D los ocho colores con brillo
+C 0x8867 la tinta arriba y el papel abajo, como quiere el VDP
+C 0x886A al leerlo, el VDP espera el primer byte de la direccion
+C 0x8872 el bit que dice que se va a escribir
+C 0x880B vuelve arriba
+C 0x8813 el tercio siguiente
+C 0x884E la tinta sube a la mitad alta
+C 0x884F la tinta sube a la mitad alta
+C 0x8850 la tinta sube a la mitad alta
+C 0x8851 la tinta sube a la mitad alta
+C 0x8854 el papel esta en los bits 3, 4 y 5
+C 0x8855 el papel esta en los bits 3, 4 y 5
+C 0x8856 el papel esta en los bits 3, 4 y 5

@@ -1,0 +1,59 @@
+# Chicago 30's, lectura: lo escrito a mano (work/notas.txt, work/motor.txt y work/zonas.txt)
+L 0x2710 lee_los_cinco_bloques La pantalla, la ensenia, los graficos y el programa
+L 0x275A lee_un_bloque La LD-BYTES del Spectrum, con los puertos del MSX: IX donde y DE cuantos
+L 0x2770 busca_el_tono Espera un cambio en la senial
+L 0x2784 cuenta_el_tono 256 cambios seguidos
+L 0x2793 espera_la_sincronia El pulso corto que acaba el tono
+L 0x27A9 un_byte_leido El primero es la marca y los demas van a la memoria
+L 0x27BD cuenta_un_byte Uno menos por leer
+L 0x27C3 un_bit Dos pulsos largos son un 1 y dos cortos un 0
+L 0x27DC mide_dos_cambios Para un bit entero
+L 0x27E0 mide_un_cambio Cuenta hasta que cambia la senial y mueve el color del borde
+L 0x2803 fin_de_lectura Para el motor y pone el borde negro
+C 0x2710 la pila, en RAM que nadie va a pisar
+C 0x2713 la pantalla de carga y la rutina que la pinta
+C 0x2717 7064 bytes
+C 0x271C con acarreo: cargar, y no comprobar
+C 0x2720 se ensenia mientras se lee lo demas
+C 0x2723 el teatro y el mapa
+C 0x2727 9121 bytes
+C 0x272C con acarreo: cargar
+C 0x2730 la primera parte del programa
+C 0x2734 10336 bytes
+C 0x2739 con acarreo: cargar
+C 0x273D la segunda, justo detras
+C 0x2741 10304 bytes
+C 0x2746 con acarreo: cargar
+C 0x274A la tercera, hasta 0xF900
+C 0x274E 10336 bytes
+C 0x2753 con acarreo: cargar
+C 0x2757 nadie ha mirado si las cinco lecturas han ido bien
+C 0x275F el bit 4, a cero: en marcha el motor
+C 0x2763 por ese registro llega la senial de la cinta
+C 0x2768 asi queda sin Z, que quiere decir "falta la marca"
+C 0x276C el color y el bit que se espera
+C 0x276F con Z y sin acarreo
+C 0x2775 un segundo largo de espera, por si es ruido
+C 0x2784 lo que tarda el tono
+C 0x278B si los cambios van muy seguidos, no es el tono
+C 0x2793 el pulso corto es mucho mas breve
+C 0x279B todavia es el tono
+C 0x27A3 la suma de comprobacion empieza en cero
+C 0x27AC el byte leido, a la memoria
+C 0x27B3 la marca tiene que ser 255
+C 0x27C1 un uno que saldra por arriba al octavo bit
+C 0x27C7 mas largo que esto es un uno
+C 0x27CA el bit entra por abajo
+C 0x27D2 se suma a la comprobacion
+C 0x27D9 bien leido, si la suma da cero
+C 0x27E0 una espera fija antes de empezar a contar
+C 0x27E6 cuenta una vuelta
+C 0x27E9 donde el Spectrum lee la fila de la tecla de parar
+C 0x27F1 no ha cambiado: otra vuelta
+C 0x27F5 el bit que se espera ahora es el contrario
+C 0x27F7 el borde, de un color cualquiera: el registro R
+C 0x27FD registro 7, el color del borde
+C 0x2803 un resto: E no se usa
+C 0x2805 para el motor
+C 0x2809 borde negro
+C 0x280D registro 7

@@ -1,0 +1,207 @@
+C 0x8005 debajo de 0x8000, donde sobran unos bytes detras del mapa
+C 0x8015 la pila, desde el principio
+C 0x8018 empieza la demostracion
+C 0x801D 255 vueltas antes de cambiar de calle
+C 0x8033 la primera calle
+C 0x8045 de 1 a 32
+C 0x804A cuatro casillas por columna
+C 0x8068 empieza en la primera calle
+C 0x806B y los letreros, desde el principio
+C 0x8079 la RAM de la pagina 0, donde estaba la BIOS
+C 0x807C otra vez lo mismo
+C 0x8090 las fichas de todos y las de las balas
+C 0x809C desde dos columnas antes de la primera calle
+C 0x809F 1324 casillas: las cuatro calles
+C 0x80A3 quita las marcas de la partida anterior
+C 0x80A5 de la 0x14 a la 0x16 son ventanas
+C 0x80B0 cerrada sale el doble de veces que cada una de las otras
+C 0x8118 en la demostracion no se llega aqui: nadie choca
+C 0x8142 ya se ha dado por acabada: se esta deshaciendo la escena
+C 0x8147 el borde derecho de la escena: siete columnas mas alla
+C 0x815F el borde derecho, en 0x7F44: se acabo la cuarta calle
+C 0x8191 cuatro como mucho: las butacas que hay
+C 0x81A4 en esta calle va en coche
+C 0x81AC 430 vueltas: unos 38 segundos
+C 0x81D9 en esta calle va en coche
+C 0x81F2 en esta calle va a pie
+C 0x81F5 donde el Spectrum tiene los colores de la pantalla
+C 0x81F8 ocho vueltas: hasta apagarse
+C 0x81FC 767 casillas
+C 0x8201 el papel de esa casilla
+C 0x8248 de la quinta y la sexta solo queda la lista
+C 0x8275 22 piezas, contando la cero
+C 0x828D dos bytes por direccion
+C 0x82A7 32 lineas
+C 0x82AE el quinto byte, negro, para lo que se salga
+C 0x82CF 160 bytes: una copia de 32 lineas de cinco bytes
+C 0x82F8 32 lineas
+C 0x82FD al ultimo byte de la linea
+C 0x8313 SP hace de numero que sumar: no se usa la pila mientras
+C 0x8317 28: de un trozo al de la linea siguiente
+C 0x847F SP hace de numero que sumar: no se usa la pila mientras
+C 0x8483 27: con el INC de antes, una linea entera
+C 0x868D 16 lineas
+C 0x869B 63 bytes detras: la columna de la derecha
+C 0x86A2 cada RLD corre cuatro puntos
+C 0x86B8 16 lineas
+C 0x86CD lo que sale por un lado entra por el otro
+C 0x86E0 la pila escribe hacia atras: del final al principio
+C 0x86E2 16 lineas
+C 0x86EC ocho veces cuatro bytes: una linea entera
+C 0x870A por 32: una linea son 32 bytes
+C 0x8715 0x3A00: la copia de la pantalla
+C 0x8725 cuatro bytes por figura
+C 0x873E la mascara y el dibujo se leen con POP, de dos en dos bytes
+C 0x8767 la mascara deja el fondo
+C 0x8780 y encima, el dibujo
+C 0x8783 el dibujo se pone de derecha a izquierda
+C 0x8919 seis fichas
+C 0x895C por debajo de cero: tres bombas ha recibido
+C 0x89C9 en el muro los dos, o los dos en la acera
+C 0x89CF a la izquierda del protagonista no se agacha
+C 0x8A6F de dos en dos dibujos: anda el doble
+C 0x8B13 de dos en dos dibujos: anda el doble
+C 0x8B49 40 vueltas
+C 0x8B68 reservada: todavia no se ve ni avanza
+C 0x8B83 IY deja de ser el protagonista para los enemigos que quedan en esta vuelta
+C 0x8B9A la primera reservada que encuentra, sea de quien sea
+C 0x8BB9 la ventana abierta del todo
+C 0x8BC8 la pieza siguiente es la misma ventana, mas abierta
+C 0x8BDC sin perder las marcas
+C 0x8BEA justo encima del protagonista, que siempre esta en la 15
+C 0x8BFA tiene que estar mas de doce puntos por debajo para apuntar en diagonal
+C 0x8C6B reservada
+C 0x8C70 si no habia sitio, lo intenta en la vuelta siguiente
+C 0x8C7F solo desde las ventanas altas
+C 0x8C88 la mitad de las veces
+C 0x8CA7 IY es la bala; o el protagonista, si la reserva no llego a mirar nada
+C 0x8DB3 ya es un asomado, en el agujero
+C 0x8DF7 de las figuras 0x23 y 0x24, a las 0x15 y 0x16
+C 0x8E39 cuando ya cabe la mitad de atras
+C 0x8E66 0, 32, 64 o 96
+C 0x8ECF bajo: a la altura del cuerpo
+C 0x8ED1 hacia la derecha
+C 0x8ED3 desde detras de su morro
+C 0x8F00 a ras de suelo: le da al tumbado
+C 0x8F20 bajo: a la altura del cuerpo
+C 0x8F22 hacia la izquierda
+C 0x8F24 desde el borde derecho
+C 0x8F28 a ras de suelo: le da al tumbado
+C 0x8F61 30 bytes cada una
+C 0x8F82 la bomba que cae puede pasarse de abajo
+C 0x8FBC cuantos bytes, menos el primero
+C 0x900F de pie, las dos alturas tal cual
+C 0x9013 tumbado: su altura esta veinte puntos mas abajo
+C 0x90C2 veinte vueltas y se queda sin el
+C 0x90F1 cuatro balas
+C 0x91C7 siete de aguante: a la tercera se queda en menos dos
+C 0x91CC quince vueltas parpadeando, sin que le entre otra
+C 0x91F2 IX es la ficha del sexto enemigo: si esta libre, un cero, y suena ya
+C 0x9238 los cuatro primeros huecos son los suyos
+C 0x92C7 las direcciones van en los cuatro bits altos
+C 0x932F abajo del todo
+C 0x933E 55 vueltas de fuego, contando desde la siguiente
+C 0x9363 siempre en la misma columna: lo que se mueve es la calle
+C 0x93CE la pieza de los escalones
+C 0x93DD se queda arriba, en el muro
+C 0x9415 reservada, para que busque hueco
+C 0x941A nadie la vuelve a poner a cero aqui: el enemigo que dispare despues lo encuentra puesto
+C 0x9447 la altura del muro
+C 0x9469 quita la izquierda
+C 0x94C3 dieciseis vueltas: ocho subiendo y ocho bajando
+C 0x9500 fuera el bit 3, el de arriba
+C 0x9560 tumbado en el muro
+C 0x9564 tumbado en la acera
+C 0x9592 la columna en la que esta
+C 0x959A la pieza de los escalones
+C 0x95FB cuatro puntos mas alto: el dibujo mide mas
+C 0x9632 no se dispara en vueltas seguidas
+C 0x963D bala que ya avanza
+C 0x9665 lee un byte del propio programa, y siempre saca 0xCD
+C 0x96B4 menos de 17 lineas: el tumbado
+C 0x973F espera a que no quede nadie en la calle
+C 0x9791 en la segunda y la tercera calle, con tres andando no salen mas
+C 0x979F el decorado, en uno de los tres sitios en que cuadra
+C 0x97AD tres columnas mas alla
+C 0x97AE la fila, de 0 a 3
+C 0x97B0 la columna, de 1 a 3
+C 0x97EF marcada: aqui ya hay uno
+C 0x9820 la altura de la fila de arriba
+C 0x98AB la altura de la segunda fila
+C 0x98B0 la altura de la tercera
+C 0x98DC la fila de abajo de la columna que entra por la derecha
+C 0x990C la fila de abajo de la columna que entra por la izquierda
+C 0x9921 el muro
+C 0x9925 el ladrillo liso
+C 0x9929 tira la direccion de vuelta: no vuelve a quien llamo
+C 0x9964 la primera vez, que se ponga a andar desde el primer dibujo
+C 0x9980 en la primera y la cuarta calle, la mitad van por el muro
+C 0x99CE un byte cualquiera de la memoria
+C 0x99E3 al caer, parpadea
+C 0x9A85 menos de 21 vueltas: parpadea
+C 0x9ACE siete, y las balas son ocho: la cuarta de ellos no se dibuja
+C 0x9B03 la escena se queda en azul un quinto de segundo
+C 0x9B1E y no hay mas: el juego no tiene final
+C 0x9B2F lo que cambian H y V: con un AND A no se quita
+C 0x9B37 diez veces
+C 0x9B3C un octavo de segundo
+C 0x9B44 la cuenta de veces que faltan
+C 0x9B47 una menos
+C 0x9B48 acaba en cero: vuelve a tener bomba
+C 0x9B4D la cuenta de veces que faltan
+C 0x9B59 la columna 3 del ultimo tercio, linea 40
+C 0x9B7A el hueco se ve un momento: por eso parpadean
+C 0x9BB0 los bytes de las dos columnas van alternos
+C 0x9BBE el puerto de datos del VDP
+C 0x9BD7 cuarenta milesimas en cada paso
+C 0x9BE7 un punto menos por la izquierda de cada byte
+C 0x9BE9 y un punto menos por la derecha en la linea siguiente
+C 0x9C00 dos puntos menos
+C 0x9C06 tres puntos menos
+C 0x9C0C cuatro
+C 0x9C12 cinco
+C 0x9C18 seis
+C 0x9C1E siete
+C 0x9C24 nada
+C 0x9C64 32 bytes
+C 0x9C6D otros 32
+C 0x9C78 los colores de toda la pantalla
+C 0x9C7E tinta negra sobre papel azul: todo el teatro se tinie
+C 0x9C87 la tinta
+C 0x9C8B el papel y el brillo
+C 0x9C91 el brillo, que vale para los dos
+C 0x9CA3 la tinta, a la mitad alta
+C 0x9CA7 y el papel abajo
+C 0x9CC1 lineas de 32 bytes, seguidas dentro de cada casilla
+C 0x9CC4 el puerto de datos del VDP
+C 0x9CD7 la linea siguiente de la casilla
+C 0x9CF2 desde aqui estan los colores
+C 0x9FFE blanco sobre negro
+C 0xA0A3 21 veces 256
+C 0xA0BA hasta 102, los creditos
+C 0xA0D9 el elegido parpadea
+C 0xA181 la primera linea de la letra siempre es negra
+C 0xA1C5 el numero del registro, detras de su valor
+C 0xA1F8 de ocho en ocho: el de debajo es el siguiente
+C 0xA206 enciende la pantalla
+C 0xA25D el registro 7: tono y ruido
+C 0xA263 los puertos de la palanca, de entrada
+C 0xA26D el registro 14: la palanca
+C 0xA294 abajo y disparo a la vez
+C 0xA29D pasa a ser la bomba
+C 0xA2B9 las filas de arriba no se tocan
+C 0xA2C6 nueve filas
+C 0xA2F4 0xA7 es AND A: las vidas no bajan
+C 0xA2FA lo cambia dentro de la instruccion que quita la vida
+C 0xA2FE DEC A: otra vez con vidas contadas
+C 0xA302 la cuarta columna: las cuatro primeras no se ven
+C 0xA324 64 lineas de cada columna
+C 0xA332 otra vez arriba, un byte mas alla
+C 0x8719 HL, el sitio en la copia
+C 0x8312 un RET que nadie usa
+C 0x95C2 un RET que nadie usa
+C 0x9FBF un RET que nadie usa
+C 0xA177 ocho bytes por letra
+C 0xA178 ocho bytes por letra
+C 0xA179 ocho bytes por letra
+C 0xA877 si no es la del VDP, no hay nada que hacer
